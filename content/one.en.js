@@ -114,11 +114,11 @@ module.exports = {
   plans: [
     {
       key: "essencial", name: "Essential", price: "149.90", annual: "134.90", for: "For people working alone or in pairs.",
-      items: ["Up to 2 people with access", "Every module for your business", "Customers, catalog, cash register, inventory, finances and reports", "A link and a button on your website for customers to book or approve quotes", "WhatsApp messages ready to send", "Daily backup and export of your data"],
+      items: ["Up to 2 people with access", "Every module for your business", "Customers, catalog, cash register, inventory, finances and reports", "A link and a button on your website for customers to book or approve quotes", "Who pays: billing and receipts in the guardian's name", "Session-based memberships: counts the month's sessions and suggests the amount", "WhatsApp messages ready to send", "Daily backup and export of your data"],
     },
     {
       key: "profissional", name: "Professional", price: "229.90", annual: "206.90", popular: true, for: "For small teams that want control.",
-      items: ["Up to 6 people with access", "Everything in Essential", "Commission per professional", "Team time clock", "Service invoices (Brazil)", "Who pays: receipts, invoices and billing in the guardian's name", "Session-based memberships: counts the month's sessions and suggests the amount", "Monthly receipt listing the visit dates", "Store credit in monthly installments", "Customers approve only part of a quote", "Loyalty card, gift cards and waitlist"],
+      items: ["Up to 6 people with access", "Everything in Essential", "Commission per professional", "Team time clock", "Service invoices (Brazil)", "Monthly receipt listing the visit dates", "Store credit in monthly installments", "Customers approve only part of a quote", "Loyalty card, gift cards and waitlist"],
     },
     {
       key: "completo", name: "Complete", price: "329.90", annual: "299.90", for: "For businesses that want to run on autopilot.",

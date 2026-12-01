@@ -114,11 +114,11 @@ module.exports = {
   plans: [
     {
       key: "essencial", name: "Essencial", price: "149,90", annual: "134,90", for: "Para quem trabalha sozinho ou em dupla.",
-      items: ["Até 2 pessoas com acesso", "Todos os módulos do seu ramo", "Clientes, catálogo, caixa, estoque, financeiro e relatórios", "Link e botão no seu site para o cliente marcar ou aprovar orçamento", "Avisos pelo WhatsApp com mensagem pronta", "Backup diário e exportação dos seus dados"],
+      items: ["Até 2 pessoas com acesso", "Todos os módulos do seu ramo", "Clientes, catálogo, caixa, estoque, financeiro e relatórios", "Link e botão no seu site para o cliente marcar ou aprovar orçamento", "Quem paga: cobrança e recibo no nome do responsável", "Mensalidade por sessões: conta as sessões do mês e sugere o valor", "Avisos pelo WhatsApp com mensagem pronta", "Backup diário e exportação dos seus dados"],
     },
     {
       key: "profissional", name: "Profissional", price: "229,90", annual: "206,90", popular: true, for: "Para equipes pequenas que querem controle.",
-      items: ["Até 6 pessoas com acesso", "Tudo do Essencial", "Comissão por profissional", "Ponto da equipe", "Nota fiscal de serviço", "Quem paga: recibo, nota e cobrança no nome do responsável", "Mensalidade por sessões: conta as sessões do mês e sugere o valor", "Recibo do mês com os dias de atendimento", "Crediário: fiado em parcelas", "Cliente aprova só parte do orçamento", "Cartão fidelidade, vale-presente e lista de espera"],
+      items: ["Até 6 pessoas com acesso", "Tudo do Essencial", "Comissão por profissional", "Ponto da equipe", "Nota fiscal de serviço", "Recibo do mês com os dias de atendimento", "Crediário: fiado em parcelas", "Cliente aprova só parte do orçamento", "Cartão fidelidade, vale-presente e lista de espera"],
     },
     {
       key: "completo", name: "Completo", price: "329,90", annual: "299,90", for: "Para quem quer o negócio rodando no automático.",
