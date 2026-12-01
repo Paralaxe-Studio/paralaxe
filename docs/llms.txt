@@ -28,8 +28,8 @@ Agenda, vendas, ordens de serviço, caixa, estoque e clientes num app só, que s
 
 ### Planos (por mês)
 
-- Essencial: R$ 149,90 (R$ 134,90 no anual). Para quem trabalha sozinho ou em dupla. Até 2 pessoas com acesso; Todos os módulos do seu ramo; Clientes, catálogo, caixa, estoque, financeiro e relatórios; Link e botão no seu site para o cliente marcar ou aprovar orçamento; Quem paga: cobrança e recibo no nome do responsável; Mensalidade por sessões: conta as sessões do mês e sugere o valor; Avisos pelo WhatsApp com mensagem pronta; Backup diário e exportação dos seus dados.
-- Profissional: R$ 229,90 (R$ 206,90 no anual). Para equipes pequenas que querem controle. Até 6 pessoas com acesso; Tudo do Essencial; Comissão por profissional; Ponto da equipe; Nota fiscal de serviço; Recibo do mês com os dias de atendimento; Crediário: fiado em parcelas; Cliente aprova só parte do orçamento; Cartão fidelidade, vale-presente e lista de espera.
+- Essencial: R$ 149,90 (R$ 134,90 no anual). Para quem trabalha sozinho ou em dupla. Até 2 pessoas com acesso; Todos os módulos do seu ramo; Clientes, catálogo, caixa, estoque, financeiro e relatórios; Link e botão no seu site para o cliente marcar ou aprovar orçamento; Quem paga: cobrança e recibo no nome do responsável; Mensalidade por sessões: conta as sessões do mês e sugere o valor; Link do cliente com o que pagou, presenças e faltas; Prontuário com documentos no modelo da sua clínica; Avisos pelo WhatsApp com mensagem pronta; Backup diário e exportação dos seus dados.
+- Profissional: R$ 229,90 (R$ 206,90 no anual). Para equipes pequenas que querem controle. Até 6 pessoas com acesso; Tudo do Essencial; Comissão por profissional; Ponto da equipe; Nota fiscal de serviço; Receita Saúde: os recibos do mês de uma vez (saúde pelo CPF); Recibo do mês com os dias de atendimento; Crediário: fiado em parcelas; Cliente aprova só parte do orçamento; Cartão fidelidade, vale-presente e lista de espera.
 - Completo: R$ 329,90 (R$ 299,90 no anual). Para quem quer o negócio rodando no automático. Equipe sem limite; Tudo do Profissional; Atendente virtual com IA no WhatsApp: responde, tira dúvidas e marca horário (2.000 respostas/mês); WhatsApp automático pela API oficial: lembrete, confirmação, cobrança de quem deve, retorno e parabéns no aniversário; Busca automática de placa (oficina e lava-jato); Atendimento prioritário.
 
 - 7 dias grátis, sem cartão (um teste por CPF/CNPJ)
@@ -48,7 +48,7 @@ Agenda, vendas, ordens de serviço, caixa, estoque e clientes num app só, que s
 - Meus clientes conseguem marcar horário sozinhos? Sim. Você ganha um link do seu negócio para divulgar no Instagram e no WhatsApp, e os horários caem direto na sua agenda.
 - Meus dados ficam seguros? Os dados de cada empresa ficam separados dos das outras, com backup todo dia. Você exporta tudo em planilha quando quiser.
 - E se eu atrasar o pagamento? Nada some na hora: há 5 dias de tolerância e depois o app fica só para consulta. Pagou, volta a funcionar na mesma hora.
-- O app emite nota fiscal? A nota fiscal de serviço está nos planos Profissional e Completo.
+- O app emite nota fiscal? A nota fiscal de serviço (para quem tem CNPJ) está nos planos Profissional e Completo. Profissional de saúde que atende pelo CPF usa o Receita Saúde: o app mostra como emitir e, no Profissional, gera os recibos do mês de uma vez.
 
 ## Contato
 
