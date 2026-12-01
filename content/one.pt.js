@@ -114,11 +114,11 @@ module.exports = {
   plans: [
     {
       key: "essencial", name: "Essencial", price: "149,90", annual: "134,90", for: "Para quem trabalha sozinho ou em dupla.",
-      items: ["Até 2 pessoas com acesso", "Todos os módulos do seu ramo", "Clientes, catálogo, caixa, estoque, financeiro e relatórios", "Link e botão no seu site para o cliente marcar ou aprovar orçamento", "Quem paga: cobrança e recibo no nome do responsável", "Mensalidade por sessões: conta as sessões do mês e sugere o valor", "Avisos pelo WhatsApp com mensagem pronta", "Backup diário e exportação dos seus dados"],
+      items: ["Até 2 pessoas com acesso", "Todos os módulos do seu ramo", "Clientes, catálogo, caixa, estoque, financeiro e relatórios", "Link e botão no seu site para o cliente marcar ou aprovar orçamento", "Quem paga: cobrança e recibo no nome do responsável", "Mensalidade por sessões: conta as sessões do mês e sugere o valor", "Link do cliente com o que pagou, presenças e faltas", "Prontuário com documentos no modelo da sua clínica", "Avisos pelo WhatsApp com mensagem pronta", "Backup diário e exportação dos seus dados"],
     },
     {
       key: "profissional", name: "Profissional", price: "229,90", annual: "206,90", popular: true, for: "Para equipes pequenas que querem controle.",
-      items: ["Até 6 pessoas com acesso", "Tudo do Essencial", "Comissão por profissional", "Ponto da equipe", "Nota fiscal de serviço", "Recibo do mês com os dias de atendimento", "Crediário: fiado em parcelas", "Cliente aprova só parte do orçamento", "Cartão fidelidade, vale-presente e lista de espera"],
+      items: ["Até 6 pessoas com acesso", "Tudo do Essencial", "Comissão por profissional", "Ponto da equipe", "Nota fiscal de serviço", "Receita Saúde: os recibos do mês de uma vez (saúde pelo CPF)", "Recibo do mês com os dias de atendimento", "Crediário: fiado em parcelas", "Cliente aprova só parte do orçamento", "Cartão fidelidade, vale-presente e lista de espera"],
     },
     {
       key: "completo", name: "Completo", price: "329,90", annual: "299,90", for: "Para quem quer o negócio rodando no automático.",
@@ -145,7 +145,7 @@ module.exports = {
       ["Meus clientes conseguem marcar horário sozinhos?", "Sim. Você ganha um link do seu negócio para divulgar no Instagram e no WhatsApp, e os horários caem direto na sua agenda."],
       ["Meus dados ficam seguros?", "Os dados de cada empresa ficam separados dos das outras, com backup todo dia. Você exporta tudo em planilha quando quiser."],
       ["E se eu atrasar o pagamento?", "Nada some na hora: há 5 dias de tolerância e depois o app fica só para consulta. Pagou, volta a funcionar na mesma hora."],
-      ["O app emite nota fiscal?", "A nota fiscal de serviço está nos planos Profissional e Completo."],
+      ["O app emite nota fiscal?", "A nota fiscal de serviço (para quem tem CNPJ) está nos planos Profissional e Completo. Profissional de saúde que atende pelo CPF usa o Receita Saúde: o app mostra como emitir e, no Profissional, gera os recibos do mês de uma vez."],
     ],
   },
   install: {
