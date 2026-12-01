@@ -718,7 +718,7 @@ function oneJsonLd(t) {
     url: cfg.one.appUrl || cfg.siteUrl,
     description: o.sub,
     publisher: { "@id": cfg.siteUrl + "/#org" },
-    offers: o.plans.map((p) => ({ "@type": "Offer", name: p.name, price: p.price, priceCurrency: "BRL" })),
+    offers: o.plans.map((p) => ({ "@type": "Offer", name: p.name, price: p.price.replace(",", "."), priceCurrency: "BRL" })),
   }];
   if (o.faq) out.push({
     "@type": "FAQPage",
