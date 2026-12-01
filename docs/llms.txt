@@ -15,7 +15,7 @@ Agenda, vendas, ordens de serviço, caixa, estoque e clientes num app só, que s
 - Barbearia: Clube de assinatura mensal; Agenda online com lista de espera; Comissão por barbeiro; Balcão para vender produtos.
 - Clínica de estética: Prontuário com fotos de antes e depois; Anamnese e termo assinado na tela; Pacotes de sessões com baixa automática; Recibo para reembolso.
 - Consultório: Prontuário sigiloso: só quem atende lê; Receita, atestado e declaração impressos; Confirmação de presença pelo link; Teleconsulta com o link da sala no lembrete.
-- Psicologia: Registro de sessão sigiloso: só a psicóloga lê; Contrato terapêutico assinado na tela; Link da sessão online no lembrete; Recibo com CRP para reembolso e imposto de renda.
+- Psicologia: Registro de sessão sigiloso: só a psicóloga lê; Contrato terapêutico assinado na tela; Link da sessão online no lembrete; Recibo com CRP para reembolso do convênio.
 - Pet shop e banho e tosa: Ficha do pet e carteira de vacinas; Leva e traz com aviso no WhatsApp; Pacotes de banho; Venda de ração e acessórios.
 - Oficina mecânica: Ordem de serviço com fotos e checklist; Orçamento aprovado pelo cliente no link; Etiqueta de troca de óleo; Estoque de peças e garantia impressa.
 - Assistência técnica: Entrada do aparelho com fotos e checklist; Acompanhamento pelo link para o cliente; Prazo de retirada na via impressa; Garantia com data de fim.

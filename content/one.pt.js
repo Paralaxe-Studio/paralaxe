@@ -47,7 +47,7 @@ module.exports = {
       key: "psicologia", name: "Psicologia", color: "#a78bfa",
       stats: [["Sessões hoje", "7"], ["Online", "3"], ["Pacientes ativos", "28"]],
       list: [["08:00", "Marina", "Sessão"], ["09:00", "Rafael", "Sessão online"], ["10:00", "Bia", "Primeira sessão"]],
-      ready: ["Registro de sessão sigiloso: só a psicóloga lê", "Contrato terapêutico assinado na tela", "Link da sessão online no lembrete", "Recibo com CRP para reembolso e imposto de renda"],
+      ready: ["Registro de sessão sigiloso: só a psicóloga lê", "Contrato terapêutico assinado na tela", "Link da sessão online no lembrete", "Recibo com CRP para reembolso do convênio"],
     },
     {
       key: "petshop", name: "Pet shop e banho e tosa", color: "#fb923c",
