@@ -25,6 +25,7 @@ Agenda, vendas, ordens de serviço, caixa, estoque e clientes num app só, que s
 - Lanchonete e restaurante: Comandas e mapa de mesas; Tela da cozinha com tempo e som; Delivery com taxa de entrega; Cardápio online com pedido pelo WhatsApp.
 - Academia e estúdio: Mensalidades com cobrança no WhatsApp; Check-in e alunos sumidos; Avaliação física com evolução; Turmas com vagas.
 - Aulas e cursos: Agenda de aulas e link da sala online; Mensalidade de cada aluno; Reposição de aula perdida; Lembrete antes da aula.
+- Escritório de advocacia: Prazos em dias úteis, com feriados e recesso; Pastas com andamentos e etiquetas; Horas trabalhadas e cobrança de honorários; Assessoria mensal com cobrança no WhatsApp.
 
 ### Planos (por mês)
 

@@ -103,6 +103,12 @@ module.exports = {
       list: [["16:00", "Pedro", "Inglês (online)"], ["17:00", "Rafa", "Violão"], ["18:00", "Turma B", "Reforço"]],
       ready: ["Agenda de aulas e link da sala online", "Mensalidade de cada aluno", "Reposição de aula perdida", "Lembrete antes da aula"],
     },
+    {
+      key: "advocacia", name: "Escritório de advocacia", color: "#e2b07a",
+      stats: [["Prazos hoje", "3"], ["Pastas ativas", "86"], ["Horas no mês", "62h"]],
+      list: [["Hoje", "Contestação", "Prazo fatal"], ["14:00", "Audiência una", "Vara do Trabalho"], ["16:30", "Ana Souza", "Consulta"]],
+      ready: ["Prazos em dias úteis, com feriados e recesso", "Pastas com andamentos e etiquetas", "Horas trabalhadas e cobrança de honorários", "Assessoria mensal com cobrança no WhatsApp"],
+    },
   ],
   plansKicker: "Planos",
   plansTitle: "Um plano para cada tamanho de negócio.",
