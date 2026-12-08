@@ -103,6 +103,12 @@ module.exports = {
       list: [["16:00", "Pedro", "English (online)"], ["17:00", "Rafa", "Guitar"], ["18:00", "Group B", "Tutoring"]],
       ready: ["Lesson calendar and online room link", "Monthly fee per student", "Make-up lessons", "Reminder before each lesson"],
     },
+    {
+      key: "advocacia", name: "Law firm", color: "#e2b07a",
+      stats: [["Deadlines today", "3"], ["Active cases", "86"], ["Hours this month", "62h"]],
+      list: [["Today", "Defense filing", "Final deadline"], ["14:00", "Labor hearing", "Labor court"], ["16:30", "Ana Souza", "Consultation"]],
+      ready: ["Business-day deadlines with holidays and court recess", "Case files with updates and tags", "Billable hours and fee invoicing", "Monthly retainer with WhatsApp reminders"],
+    },
   ],
   plansKicker: "Plans",
   plansTitle: "A plan for every size of business.",
