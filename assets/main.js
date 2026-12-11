@@ -546,3 +546,29 @@
     new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; tocar(); }, { threshold: 0.35 }).observe(caixa);
   } else { visivel = true; tocar(); }
 })();
+
+/* Planos: mensal ou anual (sem JavaScript, mostra o mensal e o anual escrito embaixo). */
+(function () {
+  var bill = document.querySelector(".bill");
+  var planos = document.querySelector(".plans[data-billing]");
+  if (!bill || !planos) return;
+  var botoes = bill.querySelectorAll("button[data-bill]");
+  function escolher(b) {
+    botoes.forEach(function (x) {
+      var on = x === b;
+      x.setAttribute("aria-checked", on ? "true" : "false");
+      x.tabIndex = on ? 0 : -1;
+    });
+    planos.setAttribute("data-billing", b.getAttribute("data-bill"));
+  }
+  botoes.forEach(function (b, i) {
+    b.tabIndex = i === 0 ? 0 : -1;
+    b.addEventListener("click", function () { escolher(b); });
+    b.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      var outro = botoes[(i + 1) % botoes.length];
+      escolher(outro); outro.focus();
+    });
+  });
+})();
