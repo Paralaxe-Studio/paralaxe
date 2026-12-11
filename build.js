@@ -648,6 +648,7 @@ const brandSvg = (k) =>
   `<svg class="soc-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="${BRAND_ICONS[k].path}"/></svg>`;
 
 function footer(t, ctx) {
+  const f = t.footer;
   const socials = socialEntries()
     .map((s) =>
       BRAND_ICONS[s.key]
@@ -655,14 +656,31 @@ function footer(t, ctx) {
         : `<a href="${esc(s.url)}" target="_blank" rel="noopener me">${esc(s.label)}</a>`
     )
     .join("\n        ");
+  const app = cfg.one.appUrl ? cfg.one.appUrl.replace(/\/$/, "") : "";
+  const col = (titulo, itens) => `<nav class="foot-col" aria-label="${esc(titulo)}"><p>${esc(titulo)}</p><ul>${itens.filter(Boolean).map(([href, txt, ext, attrs]) => `<li><a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ""}${attrs || ""}>${esc(txt)}</a></li>`).join("")}</ul></nav>`;
   return `<footer class="site-footer">
   <div class="wrap foot">
-    <div class="foot-brand"><a class="logo" href="${ctx.homeHref}" aria-label="${esc(cfg.brand.name)}">${logo(t).replace(/ASSETS\//g, ctx.up + "assets/")}</a>
-      <p>© ${cfg.year} ${esc(cfg.brand.legalName)}. ${esc(t.footer.rights)}</p></div>
-    <div class="foot-links">${socials ? `\n      <div class="foot-social">\n        ${socials}\n      </div>\n      ` : ""}<a href="${ctx.privacyHref}">${esc(t.footer.privacy)}</a>
-      <a href="${ctx.switchHref}" data-lang-switch="${t.lang === "pt" ? "en" : "pt"}" hreflang="${t.lang === "pt" ? "en" : "pt"}" lang="${t.lang === "pt" ? "en" : "pt"}">${esc(t.ui.switchTo)}</a></div>
-    <p class="foot-note">${esc(t.footer.demoNote)}</p>
+    ${f.ctaTitle ? `<div class="foot-cta" data-reveal>
+      <div><h2>${esc(f.ctaTitle)}</h2><p>${esc(f.ctaSub)}</p></div>
+      <div class="foot-cta-acoes">
+        ${app ? `<a class="btn" href="${esc(app + cfg.one.signupPath)}" target="_blank" rel="noopener"><span>${esc(f.ctaTry)}</span>${ICONS.arrow}</a>` : ""}
+        <a class="btn btn-ghost" href="${ctx.anchor("contato")}">${esc(f.ctaQuote)}</a>
+      </div>
+    </div>` : ""}
+    <div class="foot-grid">
+      <div class="foot-brand"><a class="logo" href="${ctx.homeHref}" aria-label="${esc(cfg.brand.name)}">${logo(t).replace(/ASSETS\//g, ctx.up + "assets/")}</a>
+        ${f.blurb ? `<p class="foot-blurb">${esc(f.blurb)}</p>` : ""}
+        ${socials ? `<div class="foot-social">\n        ${socials}\n      </div>` : ""}</div>
+      ${f.links ? col(f.colOne, [[ctx.anchor("paralaxe-one"), f.links.ramos], [ctx.anchor("planos"), f.links.planos], [ctx.anchor("instalar"), f.links.instalar], [ctx.anchor("duvidas"), f.links.duvidas], app && [app + "/entrar", f.links.entrar, true]]) : ""}
+      ${f.links ? col(f.colServices, [[ctx.anchor("sistemas"), f.links.sistemas], [ctx.anchor("o-que-fazemos"), f.links.servicos], [ctx.anchor("como-trabalhamos"), f.links.como], [ctx.anchor("jogos"), f.links.jogos]]) : ""}
+      ${f.links ? col(f.colCompany, [[ctx.anchor("contato"), f.links.contato], [ctx.privacyHref, f.privacy], [ctx.switchHref, t.ui.switchTo, false, ` data-lang-switch="${t.lang === "pt" ? "en" : "pt"}" hreflang="${t.lang === "pt" ? "en" : "pt"}" lang="${t.lang === "pt" ? "en" : "pt"}"`]]) : ""}
+    </div>
+    <div class="foot-bottom">
+      <p>© ${cfg.year} ${esc(cfg.brand.legalName)}. ${esc(f.rights)}</p>
+      <p class="foot-note">${esc(f.demoNote)}</p>
+    </div>
   </div>
+  <p class="foot-giant" aria-hidden="true">PARALAXE</p>
 </footer>`;
 }
 
