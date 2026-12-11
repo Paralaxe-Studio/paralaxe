@@ -371,6 +371,16 @@
       }
       var tryBtn = oneSec.querySelector('[data-one="try"]');
       if (tryBtn) tryBtn.href = n.href;
+      var tela = oneSec.querySelector("[data-one-tela]");
+      if (tela) {
+        var nova = tela.getAttribute("src").replace(/[^/]+\.webp$/, n.key + ".webp");
+        if (nova !== tela.getAttribute("src")) {
+          tela.classList.add("trocando");
+          var img = new Image();
+          img.onload = img.onerror = function () { tela.src = nova; requestAnimationFrame(function () { tela.classList.remove("trocando"); }); };
+          img.src = nova;
+        }
+      }
       animarTela();
     };
     var select = function (tab, focus, rolar) {

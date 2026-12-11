@@ -282,13 +282,8 @@ function oneScreen(o, n) {
     .join("");
   const bars = [42, 64, 50, 78, 58, 90, 72].map((v, i) => `<i style="--h:${v}%;--i:${i}"></i>`).join("");
   return `<div class="dev-laptop">
-      <div class="os-screen">
-        <aside class="os-side"><img src="ASSETS/one-mark.svg" alt="" width="26" height="26"><i class="on"></i><i></i><i></i><i></i><i></i></aside>
-        <div class="os-main">
-          <div class="os-top"><div><small>${esc(o.greeting)}</small><strong>${esc(o.today)}</strong></div><span class="os-niche" data-one="name">${esc(n.name)}</span></div>
-          <div class="os-stats">${stats}</div>
-          <div class="os-cols"><ul class="os-list">${rows}</ul><div class="os-bars" aria-hidden="true">${bars}</div></div>
-        </div>
+      <div class="os-screen os-screen-real">
+        <img data-one-tela src="ASSETS/one-telas/${esc(n.key)}.webp" alt="" width="1440" height="900" decoding="async">
       </div>
       <div class="dev-base"></div>
     </div>

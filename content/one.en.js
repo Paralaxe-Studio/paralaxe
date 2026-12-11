@@ -162,7 +162,7 @@ module.exports = {
     "Export your data to spreadsheets at any time",
     "Each company's data kept separate, backed up daily",
   ],
-  mockNote: "Illustrative screens with fictional data.",
+  mockNote: "Real app screens with fictional data.",
   faq: {
     kicker: "Questions",
     title: "What everyone asks before getting started.",
