@@ -162,7 +162,7 @@ module.exports = {
     "Seus dados exportados em planilha a qualquer momento",
     "Dados de cada empresa isolados e com backup diário",
   ],
-  mockNote: "Telas ilustrativas com dados fictícios.",
+  mockNote: "Telas reais do app, com dados fictícios.",
   faq: {
     kicker: "Dúvidas",
     title: "Perguntas que todo mundo faz antes de começar.",
