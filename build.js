@@ -313,14 +313,29 @@ function one(t, ctx) {
   const plans = o.plans
     .map((p, i) => `<article class="plan${p.popular ? " plan-pop" : ""}" data-reveal style="--d:${i * 90}ms">
       ${p.popular ? `<span class="plan-flag">${esc(o.popular)}</span>` : ""}
-      <h3>${esc(p.name)}</h3>
-      <p class="plan-for">${esc(p.for)}</p>
-      <p class="plan-price"><span class="cur">R$</span><b>${esc(p.price)}</b><span class="per">${esc(o.perMonth)}</span></p>
-      ${p.annual ? `<p class="plan-annual">${esc(o.annualNote.replace("{v}", p.annual))}</p>` : ""}
-      <ul>${p.items.map((x) => `<li>${ICONS.check}<span>${esc(x)}</span></li>`).join("")}</ul>
+      <div class="plan-head">
+        <h3>${esc(p.name)}</h3>
+        <p class="plan-for">${esc(p.for)}</p>
+      </div>
+      <div class="plan-price-box">
+        <p class="plan-price"><span class="cur">R$</span><b><span class="bill-m">${esc(p.price)}</span><span class="bill-y">${esc(p.annual)}</span></b><span class="per">${esc(o.perMonth)}</span></p>
+        <p class="plan-annual"><span class="bill-m">${esc(o.monthlyNote.replace("{v}", p.annual))}</span><span class="bill-y">${esc(o.yearlyNote.replace("{v}", p.price))}</span></p>
+      </div>
       <a class="btn ${p.popular ? "" : "btn-ghost"} plan-cta" href="${esc(oneLinks(o, n0, p))}" data-plan="${p.key}" target="_blank" rel="noopener">${esc(o.choose.replace("{plan}", p.name))}</a>
+      <p class="plan-trial">${esc(o.trialNote)}</p>
+      <p class="plan-inherit">${esc(i > 0 ? o.inherits.replace("{plan}", o.plans[i - 1].name) : o.includes)}</p>
+      <ul>${(p.top || p.items).map((x) => `<li>${ICONS.check}<span>${esc(x)}</span></li>`).join("")}</ul>
     </article>`)
     .join("");
+  const cell = (v) => v === true ? `<span class="cmp-yes" title="${esc(o.yes)}">${ICONS.check}<span class="sr-only">${esc(o.yes)}</span></span>`
+    : v === false ? `<span class="cmp-no" aria-label="${esc(o.no)}">–</span>` : `<b>${esc(v)}</b>`;
+  const compare = o.compare ? `<details class="plan-compare" data-reveal>
+        <summary><span>${esc(o.compareTitle)}</span>${ICONS.arrow}</summary>
+        <div class="cmp-scroll"><table class="cmp">
+          <thead><tr><th scope="col">${esc(o.compareFeature)}</th>${o.plans.map((p) => `<th scope="col"${p.popular ? ' class="cmp-pop"' : ""}>${esc(p.name)}</th>`).join("")}</tr></thead>
+          ${o.compare.map((g) => `<tbody><tr class="cmp-group"><th scope="rowgroup" colspan="${o.plans.length + 1}"><span>${esc(g.group)}</span></th></tr>${g.rows.map(([label, ...vals]) => `<tr><th scope="row">${esc(label)}</th>${vals.map((v, k) => `<td${o.plans[k].popular ? ' class="cmp-pop"' : ""}>${cell(v)}</td>`).join("")}</tr>`).join("")}</tbody>`).join("")}
+        </table></div>
+      </details>` : "";
   return `<section class="one" id="${o.id}" aria-labelledby="h-one" style="--na:${n0.color}">
   <div class="one-slab">
     <svg class="one-ring" viewBox="0 0 512 512" aria-hidden="true"><path d="M 370.1 289.5 A 124 124 0 1 1 290.4 151.5" fill="none" stroke-width="52"/><polygon points="196,334 270,282 446,78 368,78"/></svg>
@@ -352,7 +367,12 @@ function one(t, ctx) {
   <div class="one-plans" id="planos">
     <div class="wrap">
       ${sectionHead(o.plansKicker, o.plansTitle, o.plansSub)}
-      <div class="plans">${plans}</div>
+      <div class="bill" role="radiogroup" aria-label="${esc(o.billLabel)}" data-reveal>
+        <button type="button" role="radio" aria-checked="true" data-bill="m">${esc(o.billMonthly)}</button>
+        <button type="button" role="radio" aria-checked="false" data-bill="y">${esc(o.billYearly)} <span class="bill-save">${esc(o.billSave)}</span></button>
+      </div>
+      <div class="plans" data-billing="m">${plans}</div>
+      ${compare}
       <ul class="plan-fine" data-reveal>${o.fine.map((x) => `<li>${ICONS.check}${esc(x)}</li>`).join("")}</ul>
     </div>
   </div>
