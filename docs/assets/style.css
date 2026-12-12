@@ -883,3 +883,18 @@ html:not(.js-anim) .carro{display:none}
 .os-screen-real img.trocando{opacity:0;transform:scale(1.015)}
 @media (max-width:519px){.os-screen.os-screen-real{padding-right:0}}
 @media (prefers-reduced-motion:reduce){.os-screen-real img{transition:none}}
+
+/* ===== Celular: cartões e passos mais compactos (página mais curta) ===== */
+@media (max-width:699px){
+  .grid-3{gap:10px}
+  .grid-3 .card{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:start;padding:18px 18px 18px 16px;border-radius:16px}
+  .grid-3 .card .card-ico{width:44px;height:44px;border-radius:12px;grid-row:1/span 2}
+  .grid-3 .card .card-ico .ico{width:22px;height:22px}
+  .grid-3 .card h3{margin:2px 0 4px;font-size:1.04rem}
+  .grid-3 .card p{font-size:.9rem;line-height:1.5}
+  .steps{gap:0;position:relative}
+  .steps::before{content:"";position:absolute;left:17px;top:18px;bottom:30px;width:1px;background:linear-gradient(180deg,var(--accent-deep),var(--border))}
+  .step{display:grid;grid-template-columns:36px 1fr;column-gap:16px;background:transparent;border:0;border-radius:0;padding:0 0 20px}
+  .step-n{grid-row:1/span 2;display:grid;place-items:center;width:36px;height:36px;margin:0;border-radius:50%;background:var(--bg-alt);border:1px solid var(--accent-deep);font-size:.72rem;letter-spacing:.04em;position:relative;box-shadow:0 0 0 5px var(--bg)}
+  .step h3{margin:7px 0 3px;font-size:1.05rem}
+}
