@@ -143,15 +143,15 @@ module.exports = {
     },
     {
       key: "completo", name: "Complete", price: "329.90", annual: "299.90", for: "For businesses that want to run on autopilot.",
-      top: ["Unlimited team", "AI assistant on WhatsApp (2,000 replies/month)", "Automatic WhatsApp: reminders, confirmations and payment follow-ups", "Automatic license plate lookup (auto repair and car wash)", "Priority support"],
-      items: ["Unlimited team", "Everything in Professional", "AI assistant on WhatsApp: answers, clears doubts and books appointments (2,000 replies/month)", "Automatic WhatsApp through the official API: reminders, confirmations, payment follow-ups, return visits and birthday wishes", "Automatic license plate lookup (auto repair and car wash)", "Priority support"],
+      top: ["Unlimited team", "AI assistant on WhatsApp (2,000 replies/month)", "Ruby AI: reviews your account every month and answers questions", "Automatic WhatsApp: reminders, confirmations and payment follow-ups", "Automatic license plate lookup (auto repair and car wash)", "Priority support"],
+      items: ["Unlimited team", "Everything in Professional", "AI assistant on WhatsApp: answers, clears doubts and books appointments (2,000 replies/month)", "Ruby AI: monthly review of your account and app questions (100 questions/month)", "Automatic WhatsApp through the official API: reminders, confirmations, payment follow-ups, return visits and birthday wishes", "Automatic license plate lookup (auto repair and car wash)", "Priority support"],
     },
   ],
   compare: [
     { group: "Team", rows: [["People with access", "2", "6", "Unlimited"], ["Commission per professional", false, true, true], ["Team time clock", false, true, true]] },
     { group: "Service", rows: [["Every module for your business", true, true, true], ["Link and website button to book or approve quotes", true, true, true], ["Customer link with payments, attendance and no-shows", true, true, true], ["Clinical records with documents in your template", true, true, true], ["Customers approve only part of a quote", false, true, true], ["Loyalty card, gift cards and waitlist", false, true, true]] },
     { group: "Finances", rows: [["Customers, catalog, cash register, inventory, finances and reports", true, true, true], ["Billing and receipts in the payer's name", true, true, true], ["Session-based memberships", true, true, true], ["Store credit in installments", false, true, true], ["Service invoices (Brazil)", false, true, true], ["Receita Saúde: the month's receipts at once (Brazil)", false, true, true], ["Monthly receipt listing visit dates", false, true, true]] },
-    { group: "WhatsApp and AI", rows: [["Messages ready to send", true, true, true], ["Automatic WhatsApp through the official API", false, false, true], ["AI assistant (2,000 replies/month)", false, false, true], ["Automatic license plate lookup", false, false, true]] },
+    { group: "WhatsApp and AI", rows: [["Messages ready to send", true, true, true], ["Automatic WhatsApp through the official API", false, false, true], ["AI assistant (2,000 replies/month)", false, false, true], ["Ruby AI: monthly review and app questions", false, false, true], ["Automatic license plate lookup", false, false, true]] },
     { group: "Security and support", rows: [["Daily backup and data export", true, true, true], ["Priority support", false, false, true]] },
   ],
   fine: [
