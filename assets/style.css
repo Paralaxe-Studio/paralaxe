@@ -907,3 +907,12 @@ html:not(.js-anim) .carro{display:none}
   .grid-swipe>.card h3{margin:14px 0 6px}
   .grid-swipe [data-reveal],.grid-swipe[data-reveal]{opacity:1;transform:none}
 }
+/* Celulares estreitos (até 400px): a marca e o botão EN não se encostam */
+@media (max-width:400px){
+  .bar{gap:10px}
+  .site-header .logo{gap:8px}
+  .site-header .logo-mark{height:26px}
+  .site-header .logo-wordimg{height:12px}
+  .bar-end{gap:8px}
+  .lang{height:36px;padding:0 10px}
+}
