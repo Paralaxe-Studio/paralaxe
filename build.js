@@ -511,7 +511,7 @@ function deliver(t) {
   return `<section class="sec" id="${d.id}" aria-labelledby="h-del">
   <div class="wrap">
     ${sectionHead(d.eyebrow, d.title).replace("<h2>", '<h2 id="h-del">')}
-    <div class="grid-3">${items}</div>
+    <div class="grid-3 grid-swipe">${items}</div>
     <div class="model" data-reveal>
       <div class="model-copy"><h3>${esc(d.model.title)}</h3><p>${esc(d.model.text)}</p></div>
       <div class="position" role="group" aria-label="${esc(d.model.title)}">
@@ -667,7 +667,7 @@ function footer(t, ctx) {
         ${f.blurb ? `<p class="foot-blurb">${esc(f.blurb)}</p>` : ""}
         ${socials ? `<div class="foot-social">\n        ${socials}\n      </div>` : ""}</div>
       ${f.links ? col(f.colOne, [[ctx.anchor("paralaxe-one"), f.links.ramos], [ctx.anchor("planos"), f.links.planos], [ctx.anchor("instalar"), f.links.instalar], [ctx.anchor("duvidas"), f.links.duvidas], app && [app + "/entrar", f.links.entrar, true]]) : ""}
-      ${f.links ? col(f.colServices, [[ctx.anchor("sistemas"), f.links.sistemas], [ctx.anchor("o-que-fazemos"), f.links.servicos], [ctx.anchor("como-trabalhamos"), f.links.como], [ctx.anchor("jogos"), f.links.jogos]]) : ""}
+      ${f.links ? col(f.colServices, [[ctx.anchor("sistemas"), f.links.sistemas], [ctx.anchor("o-que-fazemos"), f.links.servicos], [ctx.anchor("como-trabalhamos"), f.links.como]]) : ""}
       ${f.links ? col(f.colCompany, [[ctx.anchor("contato"), f.links.contato], [ctx.privacyHref, f.privacy], [ctx.switchHref, t.ui.switchTo, false, ` data-lang-switch="${t.lang === "pt" ? "en" : "pt"}" hreflang="${t.lang === "pt" ? "en" : "pt"}" lang="${t.lang === "pt" ? "en" : "pt"}"`]]) : ""}
     </div>
     <div class="foot-bottom">
@@ -726,7 +726,7 @@ function buildPage(lang, page) {
           .map((s) => `<section><h2>${esc(s.h)}</h2>${s.p.map((x) => `<p>${esc(x)}</p>`).join("")}</section>`)
           .join("")}
       </div></main>`
-    : `<main id="main">${hero(t, ctx)}${one(t, ctx)}${what(t)}${projects(t)}${deliver(t)}${process(t)}${games(t)}${contact(t)}</main>`;
+    : `<main id="main">${hero(t, ctx)}${one(t, ctx)}${what(t)}${projects(t)}${deliver(t)}${process(t)}${contact(t)}</main>`;
 
   return `${head(t, { lang, up, canonical, alt, title, description, jsonld })}
 <body class="${isPriv ? "page-legal" : "page-home"}">

@@ -898,3 +898,12 @@ html:not(.js-anim) .carro{display:none}
   .step-n{grid-row:1/span 2;display:grid;place-items:center;width:36px;height:36px;margin:0;border-radius:50%;background:var(--bg-alt);border:1px solid var(--accent-deep);font-size:.72rem;letter-spacing:.04em;position:relative;box-shadow:0 0 0 5px var(--bg)}
   .step h3{margin:7px 0 3px;font-size:1.05rem}
 }
+/* "O que entregamos" no celular: cartões lado a lado, de deslizar, com o próximo aparecendo na borda */
+@media (max-width:699px){
+  .grid-swipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 10px;scroll-padding-left:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .grid-swipe::-webkit-scrollbar{display:none}
+  .grid-swipe>.card{flex:0 0 80%;scroll-snap-align:start;display:block;padding:20px}
+  .grid-swipe>.card .card-ico{grid-row:auto}
+  .grid-swipe>.card h3{margin:14px 0 6px}
+  .grid-swipe [data-reveal],.grid-swipe[data-reveal]{opacity:1;transform:none}
+}
