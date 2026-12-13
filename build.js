@@ -269,7 +269,8 @@ function sectionHead(eyebrow, title, intro) {
 function oneLinks(o, niche, plan) {
   if (cfg.one.appUrl) {
     const base = cfg.one.appUrl.replace(/\/$/, "") + cfg.one.signupPath;
-    return `${base}?nicho=${encodeURIComponent(niche.key)}${plan ? `&plano=${plan.key}` : ""}`;
+    // utm: o painel da Paralaxe mostra quantos cadastros vieram do site, e de qual parte.
+    return `${base}?nicho=${encodeURIComponent(niche.key)}${plan ? `&plano=${plan.key}` : ""}&utm_source=site&utm_medium=${plan ? "planos" : "ramos"}`;
   }
   const msg = plan ? o.waPlan.replace("{plan}", plan.name) : o.waMessage.replace("{niche}", niche.name);
   return `https://wa.me/${cfg.contact.whatsapp}?text=${encodeURIComponent(msg)}`;
@@ -658,7 +659,7 @@ function footer(t, ctx) {
     ${f.ctaTitle ? `<div class="foot-cta" data-reveal>
       <div><h2>${esc(f.ctaTitle)}</h2><p>${esc(f.ctaSub)}</p></div>
       <div class="foot-cta-acoes">
-        ${app ? `<a class="btn" href="${esc(app + cfg.one.signupPath)}" target="_blank" rel="noopener"><span>${esc(f.ctaTry)}</span>${ICONS.arrow}</a>` : ""}
+        ${app ? `<a class="btn" href="${esc(app + cfg.one.signupPath + "?utm_source=site&utm_medium=rodape")}" target="_blank" rel="noopener"><span>${esc(f.ctaTry)}</span>${ICONS.arrow}</a>` : ""}
         <a class="btn btn-ghost" href="${ctx.anchor("contato")}">${esc(f.ctaQuote)}</a>
       </div>
     </div>` : ""}
