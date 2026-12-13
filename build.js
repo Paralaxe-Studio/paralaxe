@@ -512,7 +512,7 @@ function deliver(t) {
   return `<section class="sec" id="${d.id}" aria-labelledby="h-del">
   <div class="wrap">
     ${sectionHead(d.eyebrow, d.title).replace("<h2>", '<h2 id="h-del">')}
-    <div class="grid-3 grid-swipe">${items}</div>
+    <div class="grid-3 grid-swipe" tabindex="0" role="region" aria-labelledby="h-del">${items}</div>
     <div class="model" data-reveal>
       <div class="model-copy"><h3>${esc(d.model.title)}</h3><p>${esc(d.model.text)}</p></div>
       <div class="position" role="group" aria-label="${esc(d.model.title)}">
