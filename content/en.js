@@ -26,7 +26,6 @@ module.exports = {
     { id: "o-que-fazemos", label: "What we do" },
     { id: "sistemas", label: "Systems" },
     { id: "como-trabalhamos", label: "How we work" },
-    { id: "jogos", label: "Games" },
   ],
   cta: "Request a quote",
   hero: {
@@ -71,13 +70,6 @@ module.exports = {
         icon: "bolt",
         title: "Automations",
         text: "Reminders, confirmations, payment requests, follow-ups and reports that go out on their own, without anyone having to remember.",
-      },
-      {
-        icon: "game",
-        title: "Games for Steam",
-        text: "A project we have in mind for the future.",
-        badge: "Coming soon",
-        href: "#jogos",
       },
     ],
     nichesTitle: "A few industries, just as examples",

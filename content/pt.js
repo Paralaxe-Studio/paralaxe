@@ -26,7 +26,6 @@ module.exports = {
     { id: "o-que-fazemos", label: "O que fazemos" },
     { id: "sistemas", label: "Sistemas" },
     { id: "como-trabalhamos", label: "Como trabalhamos" },
-    { id: "jogos", label: "Jogos" },
   ],
   cta: "Peça um orçamento",
   hero: {
@@ -71,13 +70,6 @@ module.exports = {
         icon: "bolt",
         title: "Automações",
         text: "Lembretes, confirmações, cobranças, pós-venda e relatórios que saem sozinhos, sem ninguém precisar lembrar de fazer.",
-      },
-      {
-        icon: "game",
-        title: "Jogos para Steam",
-        text: "Um projeto que está nos planos para o futuro.",
-        badge: "Em breve",
-        href: "#jogos",
       },
     ],
     nichesTitle: "Alguns ramos, só como exemplo",
