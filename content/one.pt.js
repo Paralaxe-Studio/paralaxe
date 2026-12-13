@@ -143,15 +143,15 @@ module.exports = {
     },
     {
       key: "completo", name: "Completo", price: "329,90", annual: "299,90", for: "Para quem quer o negócio rodando no automático.",
-      top: ["Equipe sem limite", "Atendente com IA no WhatsApp (2.000 respostas/mês)", "WhatsApp automático: lembrete, confirmação e cobrança", "Busca automática de placa (oficina e lava-jato)", "Atendimento prioritário"],
-      items: ["Equipe sem limite", "Tudo do Profissional", "Atendente virtual com IA no WhatsApp: responde, tira dúvidas e marca horário (2.000 respostas/mês)", "WhatsApp automático pela API oficial: lembrete, confirmação, cobrança de quem deve, retorno e parabéns no aniversário", "Busca automática de placa (oficina e lava-jato)", "Atendimento prioritário"],
+      top: ["Equipe sem limite", "Atendente com IA no WhatsApp (2.000 respostas/mês)", "Ruby AI: avalia sua conta todo mês e tira dúvidas", "WhatsApp automático: lembrete, confirmação e cobrança", "Busca automática de placa (oficina e lava-jato)", "Atendimento prioritário"],
+      items: ["Equipe sem limite", "Tudo do Profissional", "Atendente virtual com IA no WhatsApp: responde, tira dúvidas e marca horário (2.000 respostas/mês)", "Ruby AI: avaliação mensal da sua conta e dúvidas do app (100 perguntas/mês)", "WhatsApp automático pela API oficial: lembrete, confirmação, cobrança de quem deve, retorno e parabéns no aniversário", "Busca automática de placa (oficina e lava-jato)", "Atendimento prioritário"],
     },
   ],
   compare: [
     { group: "Equipe", rows: [["Pessoas com acesso", "2", "6", "Sem limite"], ["Comissão por profissional", false, true, true], ["Ponto da equipe", false, true, true]] },
     { group: "Atendimento", rows: [["Todos os módulos do seu ramo", true, true, true], ["Link e botão no seu site para marcar ou aprovar orçamento", true, true, true], ["Link do cliente com pagamentos, presenças e faltas", true, true, true], ["Prontuário com documentos no modelo da sua clínica", true, true, true], ["Cliente aprova só parte do orçamento", false, true, true], ["Cartão fidelidade, vale-presente e lista de espera", false, true, true]] },
     { group: "Financeiro", rows: [["Clientes, catálogo, caixa, estoque, financeiro e relatórios", true, true, true], ["Cobrança e recibo no nome de quem paga", true, true, true], ["Mensalidade por sessões", true, true, true], ["Crediário: fiado em parcelas", false, true, true], ["Nota fiscal de serviço", false, true, true], ["Receita Saúde: recibos do mês de uma vez", false, true, true], ["Recibo do mês com os dias de atendimento", false, true, true]] },
-    { group: "WhatsApp e IA", rows: [["Avisos com mensagem pronta", true, true, true], ["WhatsApp automático pela API oficial", false, false, true], ["Atendente com IA (2.000 respostas/mês)", false, false, true], ["Busca automática de placa", false, false, true]] },
+    { group: "WhatsApp e IA", rows: [["Avisos com mensagem pronta", true, true, true], ["WhatsApp automático pela API oficial", false, false, true], ["Atendente com IA (2.000 respostas/mês)", false, false, true], ["Ruby AI: avaliação mensal e dúvidas do app", false, false, true], ["Busca automática de placa", false, false, true]] },
     { group: "Segurança e suporte", rows: [["Backup diário e exportação dos dados", true, true, true], ["Atendimento prioritário", false, false, true]] },
   ],
   fine: [
