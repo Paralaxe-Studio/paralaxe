@@ -535,6 +535,14 @@
   var ua = navigator.userAgent || "";
   var inicial = /Android/.test(ua) ? "android" : "iphone";
 
+  // As capas só carregam quando a seção está chegando (antes eram ~200 KB baixados logo ao abrir o site).
+  var capas = caixa.querySelectorAll("video[data-poster]");
+  function porCapas() { capas.forEach(function (v) { if (!v.poster) v.poster = v.getAttribute("data-poster"); }); }
+  if ("IntersectionObserver" in window) {
+    var ioCapa = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { porCapas(); ioCapa.disconnect(); } }, { rootMargin: "900px 0px" });
+    ioCapa.observe(caixa);
+  } else porCapas();
+
   function videoAtivo() {
     var p = caixa.querySelector(".inst-painel:not([hidden]) video");
     return p;
