@@ -3,6 +3,8 @@ module.exports = {
   id: "paralaxe-one",
   nav: "Paralaxe One",
   navBadge: "New",
+  navTry: "Free trial",
+  navTryLabel: "Try Paralaxe One free for 7 days",
   announce: { tag: "New", text: "Paralaxe One: business app from R$ 149.90/month", cta: "Take a look" },
   kicker: "Our management app",
   title: "Pick your business. The app comes ready.",

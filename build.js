@@ -250,6 +250,7 @@ function header(t, ctx) {
       <a class="btn btn-sm nav-cta" href="${anchor("contato")}">${esc(t.cta)}</a>
     </nav>
     <div class="bar-end">
+      ${cfg.one.appUrl ? `<a class="btn btn-sm bar-try" href="${esc(cfg.one.appUrl.replace(/\/$/, "") + cfg.one.signupPath)}?utm_source=site&amp;utm_medium=topo" aria-label="${esc(t.one.navTryLabel)}" tabindex="-1">${esc(t.one.navTry)}</a>` : ""}
       <a class="lang" href="${switchHref}" hreflang="${t.lang === "pt" ? "en" : "pt"}" lang="${t.lang === "pt" ? "en" : "pt"}" data-lang-switch="${t.lang === "pt" ? "en" : "pt"}" aria-label="${esc(t.ui.switchLabel)}">${ICONS.globe}<span>${esc(t.ui.switchCode)}</span></a>
       <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="${esc(t.ui.menu)}" data-open="${esc(t.ui.menu)}" data-close="${esc(t.ui.menuClose)}"><span></span><span></span></button>
     </div>

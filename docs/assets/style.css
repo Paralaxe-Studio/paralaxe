@@ -917,6 +917,18 @@ html:not(.js-anim) .carro{display:none}
   .lang{height:36px;padding:0 10px}
 }
 
+/* Celular: depois do primeiro bloco, o teste grátis fica no topo (a marca encolhe para o símbolo) */
+.bar-try{display:none}
+@media (max-width:979px){
+  .bar-try{display:inline-flex;height:38px;padding:0 16px;font-size:.88rem;color:var(--on-accent);opacity:0;transform:translateY(-6px) scale(.96);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+  .site-header.past-hero .bar-try{opacity:1;transform:none;pointer-events:auto}
+  .site-header .logo-wordimg{transition:opacity .2s ease,max-width .25s ease;max-width:160px}
+  .site-header.past-hero .logo-wordimg{opacity:0;max-width:0}
+  .site-header.past-hero .logo{gap:0}
+  .site-header.menu-open .bar-try{opacity:0;pointer-events:none}
+}
+@media (max-width:979px) and (prefers-reduced-motion:reduce){.bar-try,.site-header .logo-wordimg{transition:none}}
+
 /* ---------- Ruby AI ---------- */
 .ruby-sec{padding:84px 0 24px;position:relative;overflow:hidden;background:radial-gradient(700px 420px at 78% 40%,rgba(224,17,95,.16),transparent 70%)}
 .ruby-grid{display:grid;gap:40px;align-items:center}

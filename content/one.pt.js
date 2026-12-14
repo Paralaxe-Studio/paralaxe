@@ -3,6 +3,8 @@ module.exports = {
   id: "paralaxe-one",
   nav: "Paralaxe One",
   navBadge: "Novo",
+  navTry: "Teste grátis",
+  navTryLabel: "Testar o Paralaxe One grátis por 7 dias",
   announce: { tag: "Novo", text: "Paralaxe One: app de gestão a partir de R$ 149,90/mês", cta: "Conhecer" },
   kicker: "O nosso app de gestão",
   title: "Escolha o seu ramo. O app já vem pronto.",
