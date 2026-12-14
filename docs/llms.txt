@@ -2,6 +2,10 @@
 
 > Desenvolvemos sistemas de gestão sob medida, sites, aplicativos, agentes de IA e automações para qualquer ramo. Licença mensal, hospedagem dedicada e preço justo.
 
+## Ferramenta grátis
+
+- [Calculadora da maquininha](https://paralaxestudio.com.br/pt/calculadora-maquininha/): quanto se recebe no Pix, débito, crédito e parcelado, quanto cobrar para receber o valor cheio e quanto a maquininha leva por ano. Grátis, sem cadastro.
+
 ## Paralaxe One (app de gestão por assinatura)
 
 Agenda, vendas, ordens de serviço, caixa, estoque e clientes num app só, que se monta para o seu tipo de negócio no cadastro. Funciona no celular, no tablet e no computador.

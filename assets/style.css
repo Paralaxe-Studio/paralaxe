@@ -998,3 +998,71 @@ html:not(.js-anim) .carro{display:none}
 .ruby-card li u,.ruby-card li em,.ruby-card li i{transition:opacity .25s ease,transform .3s ease,background-color .3s ease}
 .ruby-card li.virando u{opacity:0;transform:scale(.9)}
 @media (prefers-reduced-motion:reduce){.ruby-gem,.ruby-gem *{animation:none!important;transition:none!important}.ruby-gem .rg-f{opacity:.35}}
+
+/* ===== Calculadora da maquininha ===== */
+.calc-page{padding:110px 0 80px}
+.calc-page .back{margin-bottom:28px}
+.calc-kicker{display:block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.calc-page h1{font-size:clamp(2rem,6vw,3rem);margin-bottom:14px}
+.calc-lead{color:var(--muted);font-size:1.08rem;max-width:56ch;margin-bottom:28px}
+.calc{display:grid;gap:16px}
+.calc-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px}
+.calc-entrada{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:620px){.calc-entrada{grid-template-columns:1.4fr 1fr;align-items:end}.calc-entrada select{min-height:64px}}
+.calc-campo{display:grid;gap:8px;min-width:0}
+.calc-campo>span:first-child{font-size:.9rem;font-weight:600;color:var(--muted)}
+.calc-in{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 14px;border:1px solid var(--border);border-radius:14px;background:var(--bg);transition:border-color .2s,box-shadow .2s}
+.calc-in:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.2)}
+.calc-in i{font-style:normal;color:var(--muted);font-weight:600}
+.calc-in input{flex:1;min-width:0;width:100%;border:0;background:transparent;color:var(--text);font:600 1.1rem var(--f-body);outline:none;padding:12px 0;font-variant-numeric:tabular-nums}
+.calc-in-big{min-height:64px}
+.calc-in-big input{font:700 1.7rem var(--f-display)}
+.calc-in-pct{max-width:160px}
+.calc select{min-height:52px;width:100%;padding:0 14px;border:1px solid var(--border);border-radius:14px;background:var(--bg);color:var(--text);font:600 1.05rem var(--f-body)}
+.calc-lista{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:620px){.calc-lista{grid-template-columns:1fr 1fr}}
+.calc-row{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px 20px;transition:border-color .3s,box-shadow .3s}
+.calc-row-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.calc-row h3{font-size:1.05rem;flex:1}
+.calc-row h3 span{color:var(--muted);font-weight:600}
+.calc-taxa{cursor:pointer;font-family:var(--f-body);min-height:32px;transition:border-color .2s,color .2s;font-size:.82rem;font-weight:700;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:999px;padding:3px 10px;font-variant-numeric:tabular-nums}
+.calc-taxa:hover{border-color:var(--accent-deep);color:var(--text)}
+.calc-tag{display:none;font-size:.72rem;font-weight:700;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:3px 9px}
+.calc-melhor{border-color:rgba(var(--accent-rgb),.55);box-shadow:0 10px 34px -18px rgba(var(--accent-rgb),.6)}
+.calc-melhor .calc-tag{display:inline-block}
+.calc-recebe{display:flex;flex-direction:column;gap:2px}
+.calc-recebe span{font-size:.85rem;color:var(--muted)}
+.calc-recebe b{font:700 1.75rem var(--f-display);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.calc-sub,.calc-cobre{font-size:.92rem;color:var(--muted);margin-top:6px}
+.calc-sub b,.calc-cobre b{color:var(--text);font-variant-numeric:tabular-nums}
+.calc-cobre{padding-top:10px;margin-top:10px;border-top:1px dashed var(--border)}
+.calc-taxas summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:28px}
+.calc-taxas summary::-webkit-details-marker{display:none}
+.calc-taxas summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-3px);transition:transform .25s}
+.calc-taxas[open] summary::after{transform:rotate(225deg) translateY(-2px)}
+.calc-taxas-grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;margin-top:14px}
+.calc-campo-sm>span:first-child{font-size:.84rem}
+.calc-dica{font-size:.88rem;color:var(--muted);margin-top:10px}
+.calc-ano h2{font-size:1.15rem;margin-bottom:14px}
+.calc-ano-res{margin-top:14px;font-size:1.02rem}
+.calc-ano-res b{color:var(--accent);font-variant-numeric:tabular-nums}
+.calc-cta{position:relative;margin-top:28px;padding:28px 22px;border-radius:24px;border:1px solid rgba(var(--accent-rgb),.35);background:radial-gradient(120% 120% at 100% 0%,rgba(var(--accent-rgb),.14),transparent 55%),var(--surface);overflow:hidden}
+.calc-cta h2{font-size:clamp(1.35rem,4.4vw,1.8rem);max-width:22ch;margin-bottom:16px}
+.calc-cta ul{display:grid;gap:10px;margin-bottom:22px}
+.calc-cta li{display:flex;gap:10px;align-items:flex-start;color:var(--muted)}
+.calc-cta li .ico{color:var(--accent);margin-top:3px}
+.calc-cta-acoes{display:flex;flex-wrap:wrap;gap:12px}
+.calc-gem{position:absolute;right:-18px;top:-14px;width:120px;height:120px;opacity:.9;pointer-events:none}
+@media (max-width:520px){.calc-gem{width:86px;height:86px;right:-14px;top:-10px}.calc-cta h2{padding-right:54px}}
+.calc-aviso{font-size:.84rem;color:var(--muted);margin-top:22px}
+.one-faq:has(+ .wrap .calc-atalho){padding-bottom:24px}
+.calc-atalho{display:flex;align-items:center;gap:16px;margin:0 0 96px;padding:18px 20px;border:1px solid var(--border);border-radius:20px;background:var(--surface);text-decoration:none;transition:border-color .25s,transform .25s}
+.calc-atalho:hover{border-color:rgba(var(--accent-rgb),.5);transform:translateY(-2px)}
+.calc-atalho>span:nth-child(2){flex:1;display:grid;gap:2px}
+.calc-atalho b{font-family:var(--f-display);font-size:1.05rem;line-height:1.25}
+.calc-atalho small{line-height:1.45}
+.calc-atalho small{color:var(--muted);font-size:.9rem}
+.calc-atalho-ico{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:14px;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.3rem var(--f-display)}
+.calc-atalho>.ico{color:var(--accent);transition:transform .25s}
+.calc-atalho:hover>.ico{transform:translateX(3px)}
+

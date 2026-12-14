@@ -376,6 +376,7 @@ function one(t, ctx) {
   </div>
   ${oneInstall(o, ctx)}
   ${oneFaq(o)}
+  ${t.lang === "pt" ? oneCalcAtalho(ctx) : ""}
 </section>`;
 }
 
@@ -492,6 +493,15 @@ function oneFaq(o) {
         .join("")}</div>
     </div>
   </div>`;
+}
+
+/* Atalho para a ferramenta grátis (só em português). */
+function oneCalcAtalho(ctx) {
+  const c = require("./content/calculadora.pt.js");
+  return `<div class="wrap narrow"><a class="calc-atalho" href="${ctx.calcHref}" data-reveal>
+    <span class="calc-atalho-ico" aria-hidden="true">%</span>
+    <span><b>${esc(c.atalhoTitulo)}</b><small>${esc(c.atalhoTexto)}</small></span>${ICONS.arrow}
+  </a></div>`;
 }
 
 function hero(t, ctx) {
@@ -743,7 +753,7 @@ function footer(t, ctx) {
       <div class="foot-brand"><a class="logo" href="${ctx.homeHref}" aria-label="${esc(cfg.brand.name)}">${logo(t).replace(/ASSETS\//g, ctx.up + "assets/")}</a>
         ${f.blurb ? `<p class="foot-blurb">${esc(f.blurb)}</p>` : ""}
         ${socials ? `<div class="foot-social">\n        ${socials}\n      </div>` : ""}</div>
-      ${f.links ? col(f.colOne, [[ctx.anchor("paralaxe-one"), f.links.ramos], [ctx.anchor("planos"), f.links.planos], [ctx.anchor("instalar"), f.links.instalar], [ctx.anchor("duvidas"), f.links.duvidas], app && [app + "/entrar", f.links.entrar, true]]) : ""}
+      ${f.links ? col(f.colOne, [[ctx.anchor("paralaxe-one"), f.links.ramos], [ctx.anchor("planos"), f.links.planos], [ctx.anchor("instalar"), f.links.instalar], [ctx.anchor("duvidas"), f.links.duvidas], t.lang === "pt" && ctx.calcHref && [ctx.calcHref, require("./content/calculadora.pt.js").rodape], app && [app + "/entrar", f.links.entrar, true]]) : ""}
       ${f.links ? col(f.colServices, [[ctx.anchor("sistemas"), f.links.sistemas], [ctx.anchor("o-que-fazemos"), f.links.servicos], [ctx.anchor("como-trabalhamos"), f.links.como]]) : ""}
       ${f.links ? col(f.colCompany, [[ctx.anchor("contato"), f.links.contato], [ctx.privacyHref, f.privacy], [ctx.switchHref, t.ui.switchTo, false, ` data-lang-switch="${t.lang === "pt" ? "en" : "pt"}" hreflang="${t.lang === "pt" ? "en" : "pt"}" lang="${t.lang === "pt" ? "en" : "pt"}"`]]) : ""}
     </div>
@@ -774,7 +784,8 @@ function buildPage(lang, page) {
   const anchor = (id) => (isPriv ? `../#${id}` : `#${id}`);
   const switchHref = isPriv ? `../../${other}/${T[other].paths.privacy}/` : `../${other}/`;
   const privacyHref = isPriv ? "./" : `${t.paths.privacy}/`;
-  const ctx = { up, homeHref, anchor, switchHref, privacyHref };
+  const calcHref = `${isPriv ? "../" : ""}${require("./content/calculadora.pt.js").path}/`;
+  const ctx = { up, homeHref, anchor, switchHref, privacyHref, calcHref };
 
   const title = isPriv ? t.meta.privacyTitle : t.meta.title;
   const description = isPriv ? t.meta.privacyDescription : t.meta.description;
@@ -817,6 +828,90 @@ ${isPriv ? "" : waFloat(t)}
 `;
 }
 
+/* ===== Calculadora grátis da maquininha (/pt/calculadora-maquininha/) ===== */
+const CALC_TAXAS = { pix: 0, debito: 1.99, credito: 3.49 };
+const calcParcelado = (n) => Math.round((3.99 + (n - 1) * 1.0) * 100) / 100;
+const reais = (c) => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+function calcLinha(c, forma, valorC, taxa) {
+  const fica = Math.round((valorC * taxa) / 100);
+  const cobre = taxa > 0 ? Math.ceil(valorC / (1 - taxa / 100)) : valorC;
+  return `<li class="calc-row" data-forma="${forma}">
+    <div class="calc-row-top"><h3>${esc(c.formas[forma])}${forma === "parcelado" ? ` <span data-n>3x</span>` : ""}</h3><span class="calc-tag">${esc(c.melhor)}</span><button type="button" class="calc-taxa" data-taxa data-editar="${forma}" aria-label="${esc(c.mudarTaxa)} ${esc(forma === "pix" ? c.formas[forma] : c.formas[forma].toLowerCase())}: ${String(taxa).replace(".", ",")}%">${String(taxa).replace(".", ",")}%</button></div>
+    <p class="calc-recebe"><span>${esc(c.recebe)}</span> <b data-recebe>${reais(valorC - fica)}</b></p>
+    <p class="calc-sub" data-sub>${taxa > 0 ? `${esc(c.fica)} <b>${reais(fica)}</b>` : esc(c.semTaxa)}</p>
+    ${taxa > 0 ? `<p class="calc-cobre" data-cobre>${esc(c.cobre)} <b>${reais(cobre)}</b></p>` : `<p class="calc-cobre" data-cobre hidden></p>`}
+  </li>`;
+}
+function buildCalc() {
+  const t = loadContent("pt");
+  const c = require("./content/calculadora.pt.js");
+  const base = cfg.siteUrl.replace(/\/$/, "");
+  const canonical = `${base}/pt/${c.path}/`;
+  const ctx = { up: "../../", homeHref: "../", anchor: (id) => `../#${id}`, switchHref: "../../en/", privacyHref: `../${t.paths.privacy}/`, calcHref: "./" };
+  const app = cfg.one.appUrl ? cfg.one.appUrl.replace(/\/$/, "") + cfg.one.signupPath + "?utm_source=site&utm_medium=calculadora" : "../#" + t.one.id;
+  const jsonld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebApplication", name: "Calculadora da maquininha", url: canonical, applicationCategory: "FinanceApplication", operatingSystem: "Web", inLanguage: "pt-BR", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" }, publisher: { "@id": cfg.siteUrl + "/#org" }, description: c.meta.description },
+      { "@type": "Organization", "@id": cfg.siteUrl + "/#org", name: cfg.brand.seoName, url: cfg.siteUrl },
+    ],
+  };
+  const v = 10000;
+  const taxaCampo = (forma, valor) => `<label class="calc-campo calc-campo-sm"><span>${esc(c.taxaDe)} ${esc(forma === "pix" ? c.formas[forma] : c.formas[forma].toLowerCase())}${forma === "parcelado" ? ` <span data-n>3x</span>` : ""}</span>
+      <span class="calc-in calc-in-pct"><input type="text" inputmode="decimal" autocomplete="off" data-taxa-in="${forma}" value="${String(valor).replace(".", ",")}" aria-describedby="calc-taxas-dica"><i aria-hidden="true">%</i></span></label>`;
+  const body = `<main id="main" class="calc-page"><div class="wrap narrow">
+    <a class="back" href="../">${ICONS.arrow}<span>${esc(t.ui.backHome)}</span></a>
+    <p class="calc-kicker">${esc(c.kicker)}</p>
+    <h1>${esc(c.title)}</h1>
+    <p class="calc-lead">${esc(c.sub)}</p>
+    <form class="calc" id="calc" onsubmit="return false" novalidate>
+      <div class="calc-card calc-entrada">
+        <label class="calc-campo"><span>${esc(c.valor)}</span>
+          <span class="calc-in calc-in-big"><i aria-hidden="true">R$</i><input type="text" inputmode="decimal" autocomplete="off" id="calc-valor" value="100,00"></span></label>
+        <label class="calc-campo"><span>${esc(c.parcelas)}</span>
+          <select id="calc-n">${Array.from({ length: 11 }, (_, i) => i + 2).map((n) => `<option value="${n}"${n === 3 ? " selected" : ""}>${n} ${esc(c.vezes)}</option>`).join("")}</select></label>
+      </div>
+      <ul class="calc-lista" aria-live="polite">
+        ${calcLinha(c, "pix", v, CALC_TAXAS.pix)}${calcLinha(c, "debito", v, CALC_TAXAS.debito)}${calcLinha(c, "credito", v, CALC_TAXAS.credito)}${calcLinha(c, "parcelado", v, calcParcelado(3))}
+      </ul>
+      <details class="calc-card calc-taxas">
+        <summary>${esc(c.taxasTitulo)}</summary>
+        <p class="calc-dica" id="calc-taxas-dica">${esc(c.taxasDica)}</p>
+        <div class="calc-taxas-grid">${taxaCampo("pix", CALC_TAXAS.pix)}${taxaCampo("debito", CALC_TAXAS.debito)}${taxaCampo("credito", CALC_TAXAS.credito)}${taxaCampo("parcelado", calcParcelado(3))}</div>
+      </details>
+      <section class="calc-card calc-ano" aria-labelledby="calc-ano-t">
+        <h2 id="calc-ano-t">${esc(c.anoTitulo)}</h2>
+        <label class="calc-campo"><span>${esc(c.anoCampo)}</span>
+          <span class="calc-in"><i aria-hidden="true">R$</i><input type="text" inputmode="decimal" autocomplete="off" id="calc-mes" value="10.000,00"></span></label>
+        <p class="calc-ano-res" id="calc-ano-res" aria-live="polite" data-modelo="${esc(c.anoTexto)}">${esc(c.anoTexto).replace("{mes}", `<b>${reais(Math.round(1000000 * CALC_TAXAS.credito / 100))}</b>`).replace("{ano}", `<b>${reais(Math.round(1000000 * CALC_TAXAS.credito / 100) * 12)}</b>`)}</p>
+        <p class="calc-dica">${esc(c.anoDica)}</p>
+      </section>
+    </form>
+    <section class="calc-cta" aria-labelledby="calc-cta-t">
+      ${rubyGem().replace('class="ruby-gem"', 'class="ruby-gem calc-gem"')}
+      <h2 id="calc-cta-t">${esc(c.ctaTitulo)}</h2>
+      <ul>${c.ctaItens.map((x) => `<li>${ICONS.check}<span>${esc(x)}</span></li>`).join("")}</ul>
+      <div class="calc-cta-acoes">
+        <a class="btn" href="${esc(app)}">${esc(c.ctaBotao)}${ICONS.arrow}</a>
+        <a class="btn btn-ghost" id="calc-share" href="https://wa.me/?text=${encodeURIComponent(c.compartilharTexto + " " + canonical)}" target="_blank" rel="noopener" data-texto="${esc(c.compartilharTexto)}" data-url="${canonical}" data-copiado="${esc(c.copiado)}">${ICONS.wa ? ICONS.wa : ""}<span>${esc(c.compartilhar)}</span></a>
+      </div>
+      <p class="calc-dica">${esc(c.ctaSemCartao)}</p>
+    </section>
+    <p class="calc-aviso">${esc(c.aviso)}</p>
+  </div></main>`;
+  return `${head(t, { lang: "pt", up: ctx.up, canonical, alt: [{ lang: "pt-BR", href: canonical, xdefault: canonical }], title: c.meta.title, description: c.meta.description, jsonld })}
+<body class="page-calc">
+${header(t, ctx)}
+${body}
+${footer(t, ctx)}
+${waFloat(t)}
+<script src="${ctx.up}assets/main.js" defer></script>
+<script src="${ctx.up}assets/calculadora.js" defer></script>
+</body>
+</html>
+`;
+}
+
 /* Dados estruturados do app (planos e dúvidas), para buscadores e assistentes de IA. */
 function oneJsonLd(t) {
   const o = t.one;
@@ -847,6 +942,10 @@ function buildLlms() {
     `# ${cfg.brand.seoName}`,
     "",
     `> ${t.meta.description}`,
+    "",
+    "## Ferramenta grátis",
+    "",
+    `- [Calculadora da maquininha](${base}/pt/${require("./content/calculadora.pt.js").path}/): quanto se recebe no Pix, débito, crédito e parcelado, quanto cobrar para receber o valor cheio e quanto a maquininha leva por ano. Grátis, sem cadastro.`,
     "",
     "## Paralaxe One (app de gestão por assinatura)",
     "",
@@ -964,6 +1063,7 @@ function main() {
     write(`${lang}/index.html`, buildPage(lang, "home"));
     write(`${lang}/${t.paths.privacy}/index.html`, buildPage(lang, "privacy"));
   }
+  write(`pt/${require("./content/calculadora.pt.js").path}/index.html`, buildCalc());
 
   const base = cfg.siteUrl.replace(/\/$/, "");
   const T = { pt: loadContent("pt"), en: loadContent("en") };
@@ -980,7 +1080,7 @@ function main() {
   };
   write(
     "sitemap.xml",
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entry("home")}\n${entry("privacy")}\n</urlset>\n`
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entry("home")}\n${entry("privacy")}\n  <url><loc>${base}/pt/${require("./content/calculadora.pt.js").path}/</loc></url>\n</urlset>\n`
   );
   write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
   write("llms.txt", buildLlms());
