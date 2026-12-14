@@ -22,6 +22,21 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
+  /* --- teste grátis no topo (celular): aparece quando o primeiro bloco sai da tela --- */
+  var tryBtn = doc.querySelector(".bar-try");
+  var hero = doc.querySelector(".hero");
+  function setPast(past) {
+    header.classList.toggle("past-hero", past);
+    if (tryBtn) {
+      if (past) { tryBtn.removeAttribute("tabindex"); tryBtn.removeAttribute("aria-hidden"); }
+      else { tryBtn.setAttribute("tabindex", "-1"); tryBtn.setAttribute("aria-hidden", "true"); }
+    }
+  }
+  if (tryBtn) tryBtn.setAttribute("aria-hidden", "true");
+  if (tryBtn && hero && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { setPast(!es[0].isIntersecting); }, { rootMargin: "-68px 0px 0px 0px" }).observe(hero);
+  }
+
   /* --- barra de progresso de leitura + paralaxe leve no hero --- */
   var bar = null;
   if (!reduce) {
@@ -59,6 +74,7 @@
     burger.setAttribute("aria-expanded", open ? "true" : "false");
     burger.setAttribute("aria-label", burger.getAttribute(open ? "data-close" : "data-open"));
     nav.classList.toggle("open", open);
+    header.classList.toggle("menu-open", open);
   }
   if (burger && nav) {
     burger.addEventListener("click", function () { setMenu(burger.getAttribute("aria-expanded") !== "true"); });
