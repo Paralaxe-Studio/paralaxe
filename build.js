@@ -321,7 +321,7 @@ function one(t, ctx) {
       <a class="btn ${p.popular ? "" : "btn-ghost"} plan-cta" href="${esc(oneLinks(o, n0, p))}" data-plan="${p.key}" target="_blank" rel="noopener">${esc(o.choose.replace("{plan}", p.name))}</a>
       <p class="plan-trial">${esc(o.trialNote)}</p>
       <p class="plan-inherit">${esc(i > 0 ? o.inherits.replace("{plan}", o.plans[i - 1].name) : o.includes)}</p>
-      <ul>${(p.top || p.items).map((x) => `<li>${ICONS.check}<span>${esc(x)}</span></li>`).join("")}</ul>
+      <ul>${(p.top || p.items).map((x) => `<li>${ICONS.check}<span>${/^Ruby AI/.test(x) ? `<b class="ruby-tag">Ruby AI</b>${esc(x.slice(7))}` : esc(x)}</span></li>`).join("")}</ul>
     </article>`)
     .join("");
   const cell = (v) => v === true ? `<span class="cmp-yes" title="${esc(o.yes)}">${ICONS.check}<span class="sr-only">${esc(o.yes)}</span></span>`
@@ -416,8 +416,11 @@ function rubyGem() {
     <g clip-path="url(#rg-c)"><circle class="rg-m" cx="100" cy="100" r="48" fill="url(#rg-m)"/><rect class="rg-r" x="-70" y="20" width="56" height="170" fill="url(#rg-r)"/></g>
     <polygon points="${C}" fill="none" stroke="rgba(255,235,242,.85)" stroke-width="1.4" stroke-linejoin="round"/>
     <path d="M66 44 H134" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
-    <g filter="url(#rg-l)" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M75 103 Q82 92 89 103"/><path d="M111 103 Q118 92 125 103"/></g>
-    ${[[30, 42], [172, 56], [166, 150], [34, 140]].map(([x, y], k) => `<g transform="translate(${x} ${y})"><path class="rg-s" d="${E}" fill="#fed301" style="animation-delay:${k * 0.6}s"/></g>`).join("")}
+    <g filter="url(#rg-l)"><g class="rg-mira"><g class="rg-olhar">
+      <g class="rg-olhos" fill="#fff"><rect x="76" y="88" width="13" height="22" rx="6.5"/><rect x="111" y="88" width="13" height="22" rx="6.5"/></g>
+      <g class="rg-feliz" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M75 103 Q82 92 89 103"/><path d="M111 103 Q118 92 125 103"/></g>
+    </g></g></g>
+    ${[[30, 42], [172, 56], [166, 150], [34, 140], [100, 14], [188, 108], [12, 96]].map(([x, y], k) => `<g transform="translate(${x} ${y})"><path class="rg-s${k > 1 ? " rg-s-extra" : ""}" d="${E}" fill="#fed301" style="animation-delay:${k * 0.6}s"/></g>`).join("")}
   </svg>`;
 }
 
@@ -438,7 +441,7 @@ function oneRuby(o) {
         <div class="ruby-card">
           <p class="rc-k">${esc(r.demo.month)}</p>
           <div class="rc-top">
-            <div class="rc-ring" style="--p:${r.demo.score}"><b>${esc(String(r.demo.score))}</b></div>
+            <div class="rc-ring" style="--p:${r.demo.score}" data-score="${r.demo.score}"><b>${esc(String(r.demo.score))}</b></div>
             <div><p class="rc-band">${esc(r.demo.band)}</p><p class="rc-now">↗ ${esc(r.demo.now)}</p></div>
           </div>
           <ul>${r.demo.todo.map(([x, done]) => `<li class="${done ? "ok" : ""}"><i>${done ? ICONS.check : ""}</i><span>${esc(x)}</span>${done ? `<em>${esc(r.demo.done)}</em>` : `<u>${esc(r.demo.fix)}</u>`}</li>`).join("")}</ul>

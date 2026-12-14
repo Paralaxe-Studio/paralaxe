@@ -159,7 +159,7 @@ module.exports = {
     },
     {
       key: "profissional", name: "Profissional", price: "229,90", annual: "206,90", popular: true, for: "Para equipes pequenas que querem controle.",
-      top: ["Até 6 pessoas com acesso", "Comissão e ponto da equipe", "Nota fiscal de serviço e Receita Saúde em lote", "Crediário, cartão fidelidade e vale-presente", "Cliente aprova só parte do orçamento"],
+      top: ["Até 6 pessoas com acesso", "Ruby AI: nota do mês da sua conta e o que arrumar primeiro", "Comissão e ponto da equipe", "Nota fiscal de serviço e Receita Saúde em lote", "Crediário, cartão fidelidade e vale-presente", "Cliente aprova só parte do orçamento"],
       items: ["Até 6 pessoas com acesso", "Tudo do Essencial", "Comissão por profissional", "Ponto da equipe", "Nota fiscal de serviço", "Receita Saúde: os recibos do mês de uma vez (saúde pelo CPF)", "Recibo do mês com os dias de atendimento", "Crediário: fiado em parcelas", "Cliente aprova só parte do orçamento", "Cartão fidelidade, vale-presente e lista de espera", "Avaliação da Ruby AI: nota do mês da sua conta e o que arrumar primeiro"],
     },
     {

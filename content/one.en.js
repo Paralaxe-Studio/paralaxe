@@ -159,7 +159,7 @@ module.exports = {
     },
     {
       key: "profissional", name: "Professional", price: "229.90", annual: "206.90", popular: true, for: "For small teams that want control.",
-      top: ["Up to 6 people with access", "Commissions and team time clock", "Service invoices and batch health receipts (Brazil)", "Store credit, loyalty card and gift cards", "Customers approve only part of a quote"],
+      top: ["Up to 6 people with access", "Ruby AI: your account's monthly score and what to fix first", "Commissions and team time clock", "Service invoices and batch health receipts (Brazil)", "Store credit, loyalty card and gift cards", "Customers approve only part of a quote"],
       items: ["Up to 6 people with access", "Everything in Essential", "Commission per professional", "Team time clock", "Service invoices (Brazil)", "Receita Saúde: the month's health receipts in one file (Brazil, individual professionals)", "Monthly receipt listing the visit dates", "Store credit in monthly installments", "Customers approve only part of a quote", "Loyalty card, gift cards and waitlist", "Ruby AI review: your account\'s monthly score and what to fix first"],
     },
     {
