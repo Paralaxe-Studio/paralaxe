@@ -360,6 +360,7 @@ function one(t, ctx) {
     </div>
     <script type="application/json" id="one-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
   </div>
+  ${oneRuby(o)}
   <div class="one-plans" id="planos">
     <div class="wrap">
       ${sectionHead(o.plansKicker, o.plansTitle, o.plansSub)}
@@ -375,6 +376,77 @@ function one(t, ctx) {
   ${oneInstall(o, ctx)}
   ${oneFaq(o)}
 </section>`;
+}
+
+/* ---------- Ruby AI: a agente do app (mesma gema do app, desenhada aqui) ---------- */
+function rubyGem() {
+  const G = [22, 40, 58, 79, 100, 121, 142, 160, 178].map((x) => [x, 78]);
+  const M = [62, 81, 100, 119, 138].map((x) => [x, 40]);
+  const CU = [100, 172];
+  const MX = G.map(([x]) => [100 + (x - 100) * 0.42, 126]);
+  const coroa = [];
+  let i = 0, j = 0;
+  while (i < G.length - 1 || j < M.length - 1) {
+    const pg = i < G.length - 1 ? G[i + 1][0] : Infinity, pm = j < M.length - 1 ? M[j + 1][0] : Infinity;
+    if (pg <= pm + 8 && i < G.length - 1) { coroa.push([G[i], M[j], G[i + 1]]); i++; } else { coroa.push([G[i], M[j], M[j + 1]]); j++; }
+  }
+  const pav = [];
+  for (let k = 0; k < G.length - 1; k++) pav.push([G[k], G[k + 1], MX[k + 1]], [G[k], MX[k + 1], MX[k]], [MX[k], MX[k + 1], CU]);
+  const luz = (pts, idx, baixo, ang) => {
+    const cx = pts.reduce((a, p) => a + p[0], 0) / 3, cy = pts.reduce((a, p) => a + p[1], 0) / 3;
+    const k = Math.cos(ang - Math.atan2(cy - 95, cx - 100));
+    const l = Math.min(86, Math.max(10, (baixo ? 30 : 48) + 20 * k + 9 * Math.cos(ang * 1.7 + idx * 1.3)));
+    return `hsl(${(338 + (baixo ? -5 : 5) + k * 7).toFixed(1)} 88% ${l.toFixed(1)}%)`;
+  };
+  const f = [...coroa.map((p) => [p, false]), ...pav.map((p) => [p, true])];
+  const pts = (p) => p.map((q) => q.join(",")).join(" ");
+  const base = f.map(([p, b], k) => `<polygon points="${pts(p)}" fill="${luz(p, k, b, -2.2)}"/>`).join("");
+  const brilho = f.map(([p, b], k) => `<polygon class="rg-f" points="${pts(p)}" fill="${luz(p, k, b, 0.9)}" style="animation-delay:${(((k * 7) % 23) * 0.18).toFixed(2)}s"/>`).join("");
+  const C = "62,40 138,40 178,78 100,172 22,78";
+  const E = "M0,-7 C1,-1 1,-1 7,0 C1,1 1,1 0,7 C-1,1 -1,1 -7,0 C-1,-1 -1,-1 0,-7Z";
+  return `<svg class="ruby-gem" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><clipPath id="rg-c"><polygon points="${C}"/></clipPath>
+      <radialGradient id="rg-a"><stop offset="0" stop-color="#ff2d6f" stop-opacity=".55"/><stop offset="1" stop-color="#ff2d6f" stop-opacity="0"/></radialGradient>
+      <radialGradient id="rg-m"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".38" stop-color="#ff5c93" stop-opacity=".7"/><stop offset="1" stop-color="#ff5c93" stop-opacity="0"/></radialGradient>
+      <linearGradient id="rg-r" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <filter id="rg-l" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <circle class="rg-aura" cx="100" cy="102" r="92" fill="url(#rg-a)"/>
+    <g stroke="rgba(255,220,235,.32)" stroke-width=".6" stroke-linejoin="round">${base}</g><g stroke="none">${brilho}</g>
+    <g clip-path="url(#rg-c)"><circle class="rg-m" cx="100" cy="100" r="48" fill="url(#rg-m)"/><rect class="rg-r" x="-70" y="20" width="56" height="170" fill="url(#rg-r)"/></g>
+    <polygon points="${C}" fill="none" stroke="rgba(255,235,242,.85)" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M66 44 H134" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+    <g filter="url(#rg-l)" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M75 103 Q82 92 89 103"/><path d="M111 103 Q118 92 125 103"/></g>
+    ${[[30, 42], [172, 56], [166, 150], [34, 140]].map(([x, y], k) => `<g transform="translate(${x} ${y})"><path class="rg-s" d="${E}" fill="#fed301" style="animation-delay:${k * 0.6}s"/></g>`).join("")}
+  </svg>`;
+}
+
+function oneRuby(o) {
+  const r = o.ruby;
+  if (!r) return "";
+  return `<div class="ruby-sec" id="ruby-ai">
+    <div class="wrap ruby-grid">
+      <div class="ruby-copy" data-reveal>
+        <p class="eyebrow ruby-eyebrow">${esc(r.kicker)}</p>
+        <h2>${esc(r.title)}</h2>
+        <p class="lead">${esc(r.sub)}</p>
+        <ul class="ruby-list">${r.items.map(([b, x]) => `<li>${ICONS.check}<span><b>${esc(b)}</b> ${esc(x)}</span></li>`).join("")}</ul>
+        <p class="ruby-plan">${esc(r.plan)}</p>
+      </div>
+      <div class="ruby-demo" data-reveal style="--d:120ms" aria-hidden="true">
+        ${rubyGem()}
+        <div class="ruby-card">
+          <p class="rc-k">${esc(r.demo.month)}</p>
+          <div class="rc-top">
+            <div class="rc-ring" style="--p:${r.demo.score}"><b>${esc(String(r.demo.score))}</b></div>
+            <div><p class="rc-band">${esc(r.demo.band)}</p><p class="rc-now">↗ ${esc(r.demo.now)}</p></div>
+          </div>
+          <ul>${r.demo.todo.map(([x, done]) => `<li class="${done ? "ok" : ""}"><i>${done ? ICONS.check : ""}</i><span>${esc(x)}</span>${done ? `<em>${esc(r.demo.done)}</em>` : `<u>${esc(r.demo.fix)}</u>`}</li>`).join("")}</ul>
+          <div class="rc-week"><span>${esc(r.demo.weekLabel)}</span><b>${esc(r.demo.week)}</b><em>${esc(r.demo.weekDelta)}</em></div>
+        </div>
+        <p class="one-note">${esc(r.demo.note)}</p>
+      </div>
+    </div>
+  </div>`;
 }
 
 /* Instalar no celular: vídeo curto (sem som, com legenda) e o mesmo passo a passo em texto, por sistema. */
@@ -783,6 +855,7 @@ function buildLlms() {
     "",
     ...o.niches.map((n) => `- ${n.name}: ${n.ready.join("; ")}.`),
     "",
+    ...(o.ruby ? ["### Ruby AI (a agente do app)", "", o.ruby.sub, "", ...o.ruby.items.map(([b, x]) => `- ${b} ${x}`), `- ${o.ruby.plan}.`, ""] : []),
     "### Planos (por mês)",
     "",
     ...o.plans.map((p) => `- ${p.name}: R$ ${p.price} (R$ ${p.annual} no anual). ${p.for} ${p.items.join("; ")}.`),

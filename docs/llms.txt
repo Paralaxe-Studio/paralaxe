@@ -27,6 +27,16 @@ Agenda, vendas, ordens de serviço, caixa, estoque e clientes num app só, que s
 - Aulas e cursos: Agenda de aulas e link da sala online; Mensalidade de cada aluno; Reposição de aula perdida; Lembrete antes da aula.
 - Escritório de advocacia: Prazos em dias úteis, com feriados e recesso; Pastas com andamentos e etiquetas; Horas trabalhadas e cobrança de honorários; Assessoria mensal com cobrança no WhatsApp.
 
+### Ruby AI (a agente do app)
+
+Uma agente dentro do app que confere sua conta todo mês, mostra o que arrumar primeiro e comemora com você quando a nota sobe.
+
+- Nota do mês: atendimentos sem fechar, contas vencidas, produtos sem custo ou com margem baixa, Pix e maquininha.
+- Resolver em um toque: cada item leva direto para a tela certa, e a nota sobe na hora.
+- Resumo da semana: toda segunda, quanto entrou, faltas, clientes novos e o que olhar.
+- Escreve por você: tira dúvidas do app e escreve a cobrança de cada cliente no tom certo, com o link do Pix.
+- Avaliação a partir do Profissional · Ruby completa no Completo.
+
 ### Planos (por mês)
 
 - Essencial: R$ 149,90 (R$ 134,90 no anual). Para quem trabalha sozinho ou em dupla. Até 2 pessoas com acesso; Todos os módulos do seu ramo; Clientes, catálogo, caixa, estoque, financeiro e relatórios; Link e botão no seu site para o cliente marcar ou aprovar orçamento; Quem paga: cobrança e recibo no nome do responsável; Mensalidade por sessões: conta as sessões do mês e sugere o valor; Link do cliente com o que pagou, presenças e faltas; Prontuário com documentos no modelo da sua clínica; Avisos pelo WhatsApp com mensagem pronta; Backup diário e exportação dos seus dados.
