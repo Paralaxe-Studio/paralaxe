@@ -193,6 +193,8 @@ module.exports = {
       ["My customers are in a spreadsheet. Can I bring them in?", "Yes. The app imports customers and your catalog from a spreadsheet, so you don't have to type everything again."],
       ["Do I need to install anything?", "No. Paralaxe One runs in the browser and can become an app on your phone's home screen in under a minute, on iPhone and Android."],
       ["Can my customers book on their own?", "Yes. You get a link for your business to share on Instagram and WhatsApp, and bookings land straight in your calendar."],
+      ["What is Ruby AI? Does it cost extra?", "It's the app's assistant. From the Professional plan, it gives your account a monthly score and shows what to fix first, with one tap to solve it. In Complete it also answers questions about the app, sends a weekly summary and writes payment reminders to customers who owe you. It's included in the plan at no extra cost."],
+      ["Who do I talk to if I have a question?", "To us, on WhatsApp, right from the app. During the free trial too. On the Complete plan, support is priority."],
       ["Is my data safe?", "Each company's data is kept apart from everyone else's, with daily backups. You can export everything to a spreadsheet at any time."],
       ["What if I pay late?", "Nothing disappears right away: there are 5 days of grace, then the app becomes read-only. Once you pay, it works again immediately."],
       ["Does it issue invoices?", "Service invoices (Brazil's NFS-e) are included in the Professional and Complete plans."],

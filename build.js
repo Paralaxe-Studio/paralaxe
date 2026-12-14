@@ -285,7 +285,7 @@ function oneScreen(o, n) {
   const bars = [42, 64, 50, 78, 58, 90, 72].map((v, i) => `<i style="--h:${v}%;--i:${i}"></i>`).join("");
   return `<div class="dev-laptop">
       <div class="os-screen os-screen-real">
-        <img data-one-tela src="ASSETS/one-telas/${esc(n.key)}.webp" alt="" width="1440" height="900" decoding="async">
+        <img data-one-tela src="ASSETS/one-telas/${esc(n.key)}.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">
       </div>
       <div class="dev-base"></div>
     </div>
@@ -462,7 +462,7 @@ function oneInstall(o, ctx) {
     .join("");
   const paineis = i.systems
     .map((s, k) => `<div class="inst-painel" id="inst-${s.key}" role="tabpanel" aria-labelledby="inst-tab-${s.key}"${k === 0 ? "" : " hidden"}>
-        <div class="inst-video"><video muted loop playsinline preload="${k === 0 ? "metadata" : "none"}" width="1080" height="1350" poster="${ctx.up}assets/videos/${s.video}-capa.jpg" aria-label="${esc(s.label)}"><source src="${ctx.up}assets/videos/${s.video}.mp4" type="video/mp4"></video></div>
+        <div class="inst-video"><video muted loop playsinline preload="none" width="1080" height="1350" data-poster="${ctx.up}assets/videos/${s.video}-capa.webp" aria-label="${esc(s.label)}"><source src="${ctx.up}assets/videos/${s.video}.mp4" type="video/mp4"></video></div>
         <div class="inst-texto">
           <ol class="inst-passos">${s.steps.map((x) => `<li><span>${esc(x)}</span></li>`).join("")}</ol>
           <p class="inst-dica">${ICONS.check}${esc(s.tip)}</p>
