@@ -57,6 +57,8 @@ Uma agente dentro do app que confere sua conta todo mês, mostra o que arrumar p
 - Já tenho meus clientes numa planilha. Dá para trazer? Dá. O app importa clientes e catálogo de planilha, sem precisar digitar tudo de novo.
 - Precisa instalar alguma coisa? Não. O Paralaxe One abre no navegador e pode virar um app na tela do celular em menos de um minuto, no iPhone e no Android.
 - Meus clientes conseguem marcar horário sozinhos? Sim. Você ganha um link do seu negócio para divulgar no Instagram e no WhatsApp, e os horários caem direto na sua agenda.
+- O que é a Ruby AI? Tem custo a mais? É a assistente do app. A partir do Profissional ela dá a nota do mês da sua conta e mostra o que arrumar primeiro, com um toque para resolver. No Completo ela também tira dúvidas do app, manda o resumo da semana e escreve a cobrança de quem deve. Já vem no plano, sem custo extra.
+- Se eu tiver dúvida, falo com quem? Com a gente, pelo WhatsApp, direto do app. No teste também: é só chamar. No plano Completo o atendimento é prioritário.
 - Meus dados ficam seguros? Os dados de cada empresa ficam separados dos das outras, com backup todo dia. Você exporta tudo em planilha quando quiser.
 - E se eu atrasar o pagamento? Nada some na hora: há 5 dias de tolerância e depois o app fica só para consulta. Pagou, volta a funcionar na mesma hora.
 - O app emite nota fiscal? A nota fiscal de serviço (para quem tem CNPJ) está nos planos Profissional e Completo. Profissional de saúde que atende pelo CPF usa o Receita Saúde: o app mostra como emitir e, no Profissional, gera os recibos do mês de uma vez.
