@@ -597,4 +597,77 @@
       escolher(outro); outro.focus();
     });
   });
+
+  /* --- Ruby AI: olhar vivo e a demonstração encenada --- */
+  (function () {
+    var doc = document;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var gema = doc.querySelector(".ruby-gem");
+    var demo = doc.querySelector(".ruby-demo");
+    if (!gema || !demo) return;
+    var mira = gema.querySelector(".rg-mira");
+    var anel = demo.querySelector(".rc-ring");
+    var humorTimer;
+    function humor(h, ms) {
+      clearTimeout(humorTimer);
+      if (h) gema.setAttribute("data-humor", h); else gema.removeAttribute("data-humor");
+      if (h && ms) humorTimer = setTimeout(function () { humor(null); }, ms);
+    }
+    function olhar(x, y) { if (mira) mira.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)"; }
+    if (reduce) return;
+
+    // Olhar: segue o mouse no computador; no celular, olha em volta de vez em quando.
+    var fino = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+    var visivel = false;
+    if (fino) {
+      window.addEventListener("pointermove", function (e) {
+        if (!visivel || gema.getAttribute("data-humor") === "pensando") return;
+        var r = gema.getBoundingClientRect();
+        var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        var d = Math.max(1, Math.hypot(dx, dy)), k = Math.min(1, d / 320);
+        olhar((dx / d) * 7 * k, (dy / d) * 4 * k);
+      }, { passive: true });
+    } else {
+      setInterval(function () {
+        if (!visivel || gema.getAttribute("data-humor")) return;
+        var a = Math.random();
+        if (a < 0.35) olhar(0, 0); else olhar((Math.random() * 2 - 1) * 6, (Math.random() * 2 - 1) * 3);
+      }, 2400);
+    }
+
+    // Demonstração: a Ruby pensa enquanto a nota sobe, resolve um item e comemora.
+    var alvo = anel ? Number(anel.getAttribute("data-score")) || 76 : 76;
+    var numero = anel && anel.querySelector("b");
+    function contar(de, ate, ms, fim) {
+      if (!anel) { fim && fim(); return; }
+      anel.classList.add("contando");
+      var t0 = performance.now();
+      (function passo(t) {
+        var p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3), v = Math.round(de + (ate - de) * e);
+        anel.style.setProperty("--p", v); if (numero) numero.textContent = v;
+        if (p < 1) requestAnimationFrame(passo); else { anel.classList.remove("contando"); fim && fim(); }
+      })(t0);
+    }
+    // A nota começa em zero e sobe quando a seção aparece (sem JS ou sem animação, fica a nota final).
+    if (anel && "IntersectionObserver" in window) { anel.style.setProperty("--p", 0); if (numero) numero.textContent = "0"; }
+    var tocou = false;
+    function encenar() {
+      if (tocou) return; tocou = true;
+      olhar(0, 0);
+      humor("pensando");
+      contar(0, alvo, 1700, function () {
+        humor("feliz", 2600);
+      });
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        visivel = es[0].isIntersecting;
+        if (visivel && es[0].intersectionRatio > 0.35) encenar();
+        if (!visivel) olhar(0, 0);
+      }, { threshold: [0, 0.35] }).observe(demo);
+    }
+    // Tocar na Ruby faz ela comemorar de novo.
+    gema.style.cursor = "pointer";
+    gema.addEventListener("click", function () { if (gema.getAttribute("data-humor") !== "pensando") humor("feliz", 2200); });
+  })();
 })();
