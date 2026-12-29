@@ -67,6 +67,7 @@ module.exports = {
     sub: "Management systems, websites, apps and AI agents built from scratch for your company. More complete than a generic program, without the price of a large agency.",
     ver: "See examples",
   },
+  ctaCurta: "Get a quote",
   cta: "Request a quote",
   hero: {
     eyebrow: "Custom software",

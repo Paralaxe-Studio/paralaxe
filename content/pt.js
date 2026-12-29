@@ -87,6 +87,7 @@ module.exports = {
     wa: "Tirar uma dúvida",
     waMsg: "Olá! Vi a página do Paralaxe One para {para} e queria tirar uma dúvida.",
   },
+  ctaCurta: "Orçamento",
   cta: "Peça um orçamento",
   hero: {
     eyebrow: "Software sob medida",

@@ -18,6 +18,9 @@
     });
   });
 
+  /* --- ano do rodapé sempre certo --- */
+  doc.querySelectorAll("[data-ano]").forEach(function (e) { e.textContent = new Date().getFullYear(); });
+
   var links = {};
   /* --- cabeçalho --- */
   var header = doc.querySelector(".site-header");
@@ -152,9 +155,13 @@
   var waf = doc.querySelector(".wa-float");
   if (waf) {
     var heroEl = doc.querySelector(".hero"), contactEl = doc.querySelector(".contact"), nearContact = false;
+    var foot = doc.querySelector(".foot-grid"), nearFoot = false; // o rodapé já tem o WhatsApp
     function waUpdate() {
       var past = window.scrollY > (heroEl ? heroEl.offsetHeight * 0.6 : 500);
-      waf.classList.toggle("show", past && !nearContact);
+      waf.classList.toggle("show", past && !nearContact && !nearFoot);
+    }
+    if (foot && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) { nearFoot = en[0].isIntersecting; waUpdate(); }).observe(foot);
     }
     if (contactEl && "IntersectionObserver" in window) {
       new IntersectionObserver(function (en) { nearContact = en[0].isIntersecting; waUpdate(); }, { threshold: 0.15 }).observe(contactEl);

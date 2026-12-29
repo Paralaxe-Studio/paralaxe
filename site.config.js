@@ -96,5 +96,4 @@ module.exports = {
     body: "Inter",
   },
 
-  year: 2026,
 };
