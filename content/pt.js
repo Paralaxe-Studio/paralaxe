@@ -27,6 +27,65 @@ module.exports = {
     { id: "sistemas", label: "Sistemas" },
     { id: "como-trabalhamos", label: "Como trabalhamos" },
   ],
+  paginas: {
+    one: { slug: "paralaxe-one", title: "Paralaxe One: app de gestão para o seu ramo, a partir de R$ 149,90/mês", description: "Agenda, vendas, ordens de serviço, caixa e estoque em um app que já vem pronto para o seu ramo. 7 dias grátis, sem cartão." },
+    custom: { slug: "sistemas-sob-medida", title: "Sistemas sob medida, sites, aplicativos e IA | {seoBrand}", description: "Sistemas de gestão, sites, aplicativos e agentes de IA feitos para o jeito que a sua empresa trabalha. Veja exemplos e peça um orçamento." },
+  },
+  menu: [
+    { to: "one", label: "Paralaxe One" },
+    { to: "ramos", label: "Para o seu ramo" },
+    { to: "custom", label: "Sob medida" },
+    { to: "quem", label: "Quem somos" },
+  ],
+  caminhos: {
+    one: { titulo: "Quero o app pronto", texto: "Paralaxe One: escolha o seu ramo e comece hoje.", nota: "A partir de R$ 149,90/mês, com 7 dias grátis" },
+    custom: { titulo: "Quero algo sob medida", texto: "Sistema, site ou aplicativo feito para a sua empresa.", nota: "Orçamento depois de uma conversa" },
+  },
+  oneResumo: { conhecer: "Ver por dentro:", tudo: "Ver tudo do Paralaxe One", mais: "Ver planos e recursos" },
+  servicos: {
+    title: "Quando o pronto não serve, a gente constrói.",
+    text: "Alguns negócios têm um jeito próprio de trabalhar. Para eles, desenhamos o sistema do zero, com as telas e os passos que a sua equipe já conhece.",
+    cta: "Ver o que construímos",
+    lista: [
+      ["system", "Sistemas de gestão", "Do pedido ao financeiro, no formato da sua operação."],
+      ["site", "Sites", "Rápidos, fáceis de encontrar e ligados à sua agenda."],
+      ["mobile", "Aplicativos", "Para Android e instaláveis no iPhone, sem loja."],
+      ["bot", "Agentes de IA", "Atendem no WhatsApp e chamam uma pessoa quando precisa."],
+      ["bolt", "Automações", "Lembretes, cobranças e relatórios que saem sozinhos."],
+    ],
+  },
+  quem: {
+    title: "A Paralaxe é uma empresa de software de Mogi das Cruzes que trabalha para o Brasil todo.",
+    text: "Paralaxe é a diferença que aparece quando você olha a mesma coisa de outro ponto. É assim que começamos cada projeto: do lado de quem abre a loja, atende o cliente e fecha o caixa.",
+    pontos: [
+      ["Quem atende é quem faz", "Você fala direto com quem desenvolve. Sem central, sem repassar recado."],
+      ["Produto próprio, no ar", "O Paralaxe One é nosso, da primeira tela ao servidor. O que aprendemos nele entra nos projetos sob medida."],
+      ["Combinado por escrito", "Escopo, prazo e valor claros antes de começar. Seus dados são seus e saem em planilha quando quiser."],
+    ],
+  },
+  sobMedida: {
+    title: "O sistema que segue o seu jeito de trabalhar.",
+    sub: "Sistemas de gestão, sites, aplicativos e agentes de IA feitos do zero para a sua empresa. Mais completos que um programa genérico, sem o preço de uma grande agência.",
+    ver: "Ver exemplos",
+  },
+  ramosGrade: { title: "Escolha o seu ramo e veja por dentro.", text: "Cada ramo tem telas, catálogo e mensagens próprias. Abra a página do seu e veja como fica o dia a dia." },
+  ramo: {
+    h1: "Sistema para {para}",
+    metaTitle: "Sistema para {para} | Paralaxe One",
+    metaDesc: "{sub} A partir de R$ 149,90/mês, com 7 dias grátis e sem cartão.",
+    voltar: "Todos os ramos",
+    dia: "Um dia com o Paralaxe One",
+    itens: "O que já vem pronto",
+    planos: "Quanto custa",
+    planosTexto: "Todos os planos têm os módulos do seu ramo. Muda o tamanho da equipe e o que roda sozinho.",
+    planosLink: "Comparar os planos",
+    faq: "Dúvidas de quem é do ramo",
+    outros: "Veja também para outros ramos",
+    ctaTitulo: "Teste 7 dias no seu negócio, sem cartão.",
+    ctaTexto: "O cadastro leva 5 minutos e o app já abre com exemplos do seu ramo.",
+    wa: "Tirar uma dúvida",
+    waMsg: "Olá! Vi a página do Paralaxe One para {para} e queria tirar uma dúvida.",
+  },
   cta: "Peça um orçamento",
   hero: {
     eyebrow: "Software sob medida",
@@ -140,8 +199,8 @@ module.exports = {
       {
         key: "crm",
         tag: "Qualquer ramo",
-        title: "CRM genérico",
-        text: "Um ponto de partida para acompanhar contatos, oportunidades e conversas comerciais, que pode ser moldado ao processo de venda de cada empresa.",
+        title: "CRM de vendas",
+        text: "Acompanhe contatos, oportunidades e conversas comerciais, com as etapas do jeito que a sua empresa vende.",
         features: ["Contatos e empresas", "Funil de oportunidades", "Histórico de atendimento", "Tarefas e lembretes"],
         gains: ["Nenhuma oportunidade esquecida: cada contato com a próxima ação marcada", "O funil da equipe inteira numa tela só"],
       },
@@ -294,7 +353,7 @@ module.exports = {
   },
   privacy: {
     title: "Política de privacidade",
-    updated: "Última atualização: novembro de 2026",
+    updated: "Última atualização: dezembro de 2026",
     // Aviso de texto provisório (deixe "" para não exibir).
     draftNote: "",
     sections: [
@@ -307,7 +366,7 @@ module.exports = {
       {
         h: "Quais dados tratamos",
         p: [
-          "O site não exige cadastro e não usa ferramentas de análise ou publicidade. Não coletamos dados pessoais pela navegação.",
+          "O site não exige cadastro e não usa publicidade. Para saber quantas visitas cada página recebe, usamos o Cloudflare Web Analytics, que não usa cookies e não identifica você: ele mostra números somados, como páginas vistas, país, tipo de aparelho e de onde veio a visita.",
           "O formulário de contato apenas monta uma mensagem e abre o seu WhatsApp ou o seu e-mail. Nada do que você digita é enviado para nós ou guardado pelo site antes de você mesmo enviar a mensagem.",
           "Guardamos no seu navegador, localmente, apenas a sua preferência de idioma, para abrir o site na língua que você escolheu. Essa informação não é enviada para nós.",
         ],

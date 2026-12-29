@@ -34,6 +34,9 @@ module.exports = {
     signupPath: "/cadastro",
   },
 
+  // Cloudflare Web Analytics (conta da Paralaxe): conta visitas sem cookies. O código é público. "" desliga.
+  analytics: "73761f2dc08e4b11a335885cba4ca82b",
+
   languages: ["pt", "en"],
   defaultLang: "pt",
 
@@ -65,10 +68,10 @@ module.exports = {
   // Selo de cada projeto: "ready" = Pronto para implantação, "live" = Em produção
   // (só quando estiver de fato no ar com cliente), "" = sem selo.
   projectStatus: {
-    salon: "live",
-    auto: "live",
-    pharmacy: "live",
-    crm: "live",
+    salon: "ready",
+    auto: "ready",
+    pharmacy: "ready",
+    crm: "ready",
   },
 
   // Paleta da marca: preto profundo + amarelo do logo.

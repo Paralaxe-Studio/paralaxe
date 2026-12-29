@@ -70,5 +70,22 @@ Uma agente dentro do app que confere sua conta todo mês, mostra o que arrumar p
 
 ## Páginas
 
-- [Site em português](https://paralaxestudio.com.br/pt/)
+- [Início](https://paralaxestudio.com.br/pt/)
+- [Paralaxe One](https://paralaxestudio.com.br/pt/paralaxe-one/)
+- [Sistemas sob medida](https://paralaxestudio.com.br/pt/sistemas-sob-medida/)
+- [Sistema para salão de beleza](https://paralaxestudio.com.br/pt/sistema-para-salao-de-beleza/): Agenda por profissional, comissão calculada e estoque que baixa sozinho. O salão inteiro no seu celular.
+- [Sistema para barbearia](https://paralaxestudio.com.br/pt/sistema-para-barbearia/): Agenda cheia, clube de assinatura em dia e comissão por barbeiro sem conta no papel.
+- [Sistema para clínica de estética](https://paralaxestudio.com.br/pt/sistema-para-clinica-de-estetica/): Prontuário com fotos, pacotes com baixa automática e termo assinado na tela. Tudo ligado à agenda.
+- [Sistema para consultório](https://paralaxestudio.com.br/pt/sistema-para-consultorio/): Agenda, prontuário sigiloso e documentos no seu modelo. Menos papel entre uma consulta e outra.
+- [Sistema para psicólogos](https://paralaxestudio.com.br/pt/sistema-para-psicologos/): Sessões, registro sigiloso e a cobrança do mês em ordem. Para você cuidar das pessoas, não da planilha.
+- [Sistema para pet shop e banho e tosa](https://paralaxestudio.com.br/pt/sistema-para-pet-shop/): Banho marcado, leva e traz avisado e vacina lembrada. A ficha do pet e a do dono no mesmo lugar.
+- [Sistema para oficina mecânica](https://paralaxestudio.com.br/pt/sistema-para-oficina-mecanica/): Ordem de serviço com fotos, orçamento aprovado pelo celular e garantia impressa. Sem caderno e sem “eu não autorizei isso”.
+- [Sistema para assistência técnica](https://paralaxestudio.com.br/pt/sistema-para-assistencia-tecnica/): Cada aparelho com sua ordem, suas fotos e seu prazo. O cliente acompanha pelo link e para de ligar.
+- [Sistema para lava-jato e estética automotiva](https://paralaxestudio.com.br/pt/sistema-para-lava-jato/): A fila do pátio na tela, os planos mensais em dia e o aviso de carro pronto com um toque.
+- [Sistema para loja de varejo](https://paralaxestudio.com.br/pt/sistema-para-loja/): Venda rápida com leitor, estoque que se corrige e o lucro de verdade no fim do mês.
+- [Sistema para farmácia de manipulação](https://paralaxestudio.com.br/pt/sistema-para-farmacia-de-manipulacao/): Da receita à entrega, com lote, fator de correção e pesagem registrados em cada ordem.
+- [Sistema para lanchonete e restaurante](https://paralaxestudio.com.br/pt/sistema-para-lanchonete-e-restaurante/): Mesa, balcão e entrega na mesma tela. A cozinha vê o pedido na hora em que ele é feito.
+- [Sistema para academia e estúdio](https://paralaxestudio.com.br/pt/sistema-para-academia/): Mensalidade cobrada, entrada registrada e o aluno que sumiu aparecendo antes de cancelar.
+- [Sistema para professores e cursos](https://paralaxestudio.com.br/pt/sistema-para-professores-e-cursos/): Aulas, reposições e mensalidades em ordem, para quem ensina idioma, música, reforço ou o que for.
+- [Sistema para escritório de advocacia](https://paralaxestudio.com.br/pt/sistema-para-escritorio-de-advocacia/): Prazo contado certo, pasta organizada e honorário cobrado. O escritório sem depender da memória.
 - [Site em inglês](https://paralaxestudio.com.br/en/)

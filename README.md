@@ -24,6 +24,15 @@ Enquanto o app não estiver no ar, `one.appUrl` fica vazio no `site.config.js` e
 com a mensagem pronta. Quando estiver no ar, coloque `https://one.paralaxestudio.com`: os botões passam a abrir
 o cadastro já com o ramo escolhido (`/cadastro?nicho=...`).
 
+## Páginas
+
+- `/pt/` início, `/pt/paralaxe-one/`, `/pt/sistemas-sob-medida/`, `/pt/privacidade/` (e as mesmas em `/en/`).
+- Uma página por ramo, só em português: textos em `content/ramos.pt.js`. Só entra o que o app faz de verdade.
+- Fotos do app em `assets/one-telas/`: `<ramo>.webp` (computador), `<ramo>-2.webp` (segunda tela), `celular/` e `link/` (o que o cliente vê).
+- Imagem que aparece ao mandar o link: `python3 tools/og.py` (com o `npm start` ligado).
+- Links antigos como `/pt/#planos` são mandados para a página nova (`MORADA` em `build.js`).
+- Visitas: Cloudflare Web Analytics, sem cookies (`analytics` em `site.config.js`; vazio desliga).
+
 ## Comandos
 
 ```bash
