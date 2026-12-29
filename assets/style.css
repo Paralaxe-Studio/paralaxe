@@ -1270,3 +1270,8 @@ html:not(.js-anim) .carro{display:none}
 @media (min-width:900px){.foot-grid{grid-template-columns:1.7fr 1fr 1fr 1fr;gap:48px}}
 @media (max-width:699px){.foot-bottom{padding-right:76px}}
 @media (max-width:899px){.foot-grid .foot-brand+.foot-col{grid-row:span 2}}
+
+.one h2#h-one{text-wrap:balance}
+.proj .tag{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.proj .tag .badge{margin:0}
+@media (max-width:699px){.foot-bottom{padding-right:0}}

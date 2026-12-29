@@ -42,6 +42,8 @@ function loadContent(lang) {
 }
 
 function write(rel, data) {
+  // Texto que falta no conteúdo vira "undefined" na página: melhor parar aqui do que publicar.
+  if (/\.html$/.test(rel) && />\s*undefined\s*<|="undefined"/.test(data)) throw new Error("Texto faltando em " + rel);
   const f = path.join(DIST, rel);
   fs.mkdirSync(path.dirname(f), { recursive: true });
   fs.writeFileSync(f, data);
@@ -255,7 +257,9 @@ function header(t, ctx) {
       ${cta}
     </nav>
     <div class="bar-end">
-      <a class="btn btn-sm bar-try" href="${esc(testar)}" aria-label="${esc(t.one.navTry)}: Paralaxe One"${ctx.pagina === "home" ? ' tabindex="-1"' : ""}>${esc(t.one.navTry)}</a>
+      ${ctx.pagina === "custom"
+        ? `<a class="btn btn-sm bar-try" href="#contato">${esc(t.ctaCurta)}</a>`
+        : `<a class="btn btn-sm bar-try" href="${esc(testar)}" aria-label="${esc(t.one.navTry)}: Paralaxe One"${ctx.pagina === "home" ? ' tabindex="-1"' : ""}>${esc(t.one.navTry)}</a>`}
       <a class="lang" href="${ctx.switchHref}" hreflang="${t.lang === "pt" ? "en" : "pt"}" lang="${t.lang === "pt" ? "en" : "pt"}" data-lang-switch="${t.lang === "pt" ? "en" : "pt"}" aria-label="${esc(t.ui.switchCode)}: ${esc(t.ui.switchLabel)}">${ICONS.globe}<span>${esc(t.ui.switchCode)}</span></a>
       <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="${esc(t.ui.menu)}" data-open="${esc(t.ui.menu)}" data-close="${esc(t.ui.menuClose)}"><span></span><span></span></button>
     </div>
@@ -858,7 +862,7 @@ function footer(t, ctx) {
       ${col(f.colCompany, [[ctx.ir("quem"), t.menu[t.menu.length - 1].label], [ctx.anchor("contato"), f.links.contato], [ctx.privacyHref, f.privacy], [ctx.switchHref, t.ui.switchTo, false, ` data-lang-switch="${t.lang === "pt" ? "en" : "pt"}" hreflang="${t.lang === "pt" ? "en" : "pt"}" lang="${t.lang === "pt" ? "en" : "pt"}"`]])}
     </div>
     <div class="foot-bottom">
-      <p>© ${cfg.year} ${esc(cfg.brand.legalName)}. ${esc(f.rights)}</p>
+      <p>© <span data-ano>${new Date().getFullYear()}</span> ${esc(cfg.brand.legalName)}. ${esc(f.rights)}</p>
       <p class="foot-note">${esc(f.demoNote)}</p>
     </div>
   </div>
