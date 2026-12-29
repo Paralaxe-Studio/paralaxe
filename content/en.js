@@ -330,7 +330,7 @@ module.exports = {
     colOne: "Paralaxe One",
     colServices: "What we do",
     colCompany: "Paralaxe",
-    links: { ramos: "Businesses we serve", planos: "Plans", instalar: "Install on your phone", duvidas: "FAQ", sistemas: "Custom systems", servicos: "Websites, apps and AI", como: "How we work", jogos: "Games", contato: "Contact", entrar: "Sign in to the app" },
+    links: { conhecer: "About the app", ramos: "Businesses we serve", planos: "Plans", instalar: "Install on your phone", duvidas: "FAQ", sistemas: "Custom systems", servicos: "Websites, apps and AI", como: "How we work", jogos: "Games", contato: "Contact", entrar: "Sign in to the app" },
   },
   privacy: {
     title: "Privacy policy",

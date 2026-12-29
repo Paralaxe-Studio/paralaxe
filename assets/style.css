@@ -878,7 +878,6 @@ html:not(.js-anim) .carro{display:none}
 .foot-col a:hover,.foot-col a:focus-visible{color:var(--ink-on-dark,#f4f3ee);background-size:100% 1px}
 .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:22px;border-top:1px solid var(--border)}
 .foot-bottom p{margin:0;color:var(--muted);font-size:.85rem}
-.foot-giant{margin:18px 0 0;text-align:center;font:700 clamp(4rem,17vw,15rem)/.78 var(--f-display);letter-spacing:.06em;color:transparent;-webkit-text-stroke:1px rgba(var(--accent-rgb),.28);background:linear-gradient(180deg,rgba(var(--accent-rgb),.10),transparent 85%);-webkit-background-clip:text;background-clip:text;user-select:none;white-space:nowrap;transform:translateY(12%)}
 
 /* Paralaxe One: tela real do app dentro do notebook */
 .os-screen.os-screen-real{display:block;min-height:0;padding:0;aspect-ratio:16/10;background:#050505}
@@ -1258,3 +1257,16 @@ html:not(.js-anim) .carro{display:none}
 .nao-achou{min-height:100vh;display:grid;align-items:center;padding:64px 0;background:radial-gradient(900px 600px at 90% 10%,rgba(var(--accent-rgb),.14),transparent 65%)}
 .nao-achou h1{margin:64px 0 18px;font-size:clamp(2.3rem,7vw,5rem);line-height:1;letter-spacing:-.035em}
 .nao-achou .en{margin-top:48px}.nao-achou .en a{color:var(--muted)}
+
+/* Rodapé: termina limpo, alinhado ao resto da página */
+.site-footer{padding:64px 0 28px}
+.foot{gap:56px}
+.foot-col p{letter-spacing:0;text-transform:none;font:600 1rem var(--f-display);color:var(--text);margin-bottom:10px}
+.foot-contato{display:grid;gap:2px;margin:4px 0 0}
+.foot-contato a{display:inline-flex;align-items:center;gap:10px;min-height:36px;width:fit-content;color:var(--text);text-decoration:none;font-size:.95rem}
+.foot-contato a:hover{color:var(--accent)}
+.foot-contato .ico{width:18px;height:18px;color:var(--accent)}
+.foot-bottom{padding-top:24px}
+@media (min-width:900px){.foot-grid{grid-template-columns:1.7fr 1fr 1fr 1fr;gap:48px}}
+@media (max-width:699px){.foot-bottom{padding-right:76px}}
+@media (max-width:899px){.foot-grid .foot-brand+.foot-col{grid-row:span 2}}

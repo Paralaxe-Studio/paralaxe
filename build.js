@@ -826,6 +826,8 @@ const BRAND_ICONS = {
 const brandSvg = (k) =>
   `<svg class="soc-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="${BRAND_ICONS[k].path}"/></svg>`;
 
+const foneVisivel = () => String(cfg.contact.whatsapp).replace(/^55(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
+
 function footer(t, ctx) {
   const f = t.footer;
   const socials = socialEntries()
@@ -849,8 +851,9 @@ function footer(t, ctx) {
     <div class="foot-grid">
       <div class="foot-brand"><a class="logo" href="${ctx.homeHref}" aria-label="${esc(cfg.brand.name)}">${logo(t).replace(/ASSETS\//g, ctx.up + "assets/")}</a>
         ${f.blurb ? `<p class="foot-blurb">${esc(f.blurb)}</p>` : ""}
+        <p class="foot-contato"><a href="https://wa.me/${cfg.contact.whatsapp}" target="_blank" rel="noopener">${ICONS.wa}<span>${esc(foneVisivel())}</span></a>${cfg.contact.email ? `<a href="mailto:${esc(cfg.contact.email)}">${ICONS.mail}<span>${esc(cfg.contact.email)}</span></a>` : ""}</p>
         ${socials ? `<div class="foot-social">\n        ${socials}\n      </div>` : ""}</div>
-      ${col(f.colOne, [[ctx.ir("one"), t.menu[0].label], ctx.lang === "pt" && [ctx.ir("ramos"), f.links.ramos], [ctx.ir("planos"), f.links.planos], [ctx.ir("instalar"), f.links.instalar], [ctx.ir("duvidas"), f.links.duvidas], app && [app + "/entrar", f.links.entrar, true]])}
+      ${col(f.colOne, [[ctx.ir("one"), f.links.conhecer], ctx.lang === "pt" && [ctx.ir("ramos"), f.links.ramos], [ctx.ir("planos"), f.links.planos], [ctx.ir("instalar"), f.links.instalar], [ctx.ir("duvidas"), f.links.duvidas], app && [app + "/entrar", f.links.entrar, true]])}
       ${col(f.colServices, [[ctx.ir("sistemas"), f.links.sistemas], [ctx.ir("o-que-fazemos"), f.links.servicos], [ctx.ir("como-trabalhamos"), f.links.como]])}
       ${col(f.colCompany, [[ctx.ir("quem"), t.menu[t.menu.length - 1].label], [ctx.anchor("contato"), f.links.contato], [ctx.privacyHref, f.privacy], [ctx.switchHref, t.ui.switchTo, false, ` data-lang-switch="${t.lang === "pt" ? "en" : "pt"}" hreflang="${t.lang === "pt" ? "en" : "pt"}" lang="${t.lang === "pt" ? "en" : "pt"}"`]])}
     </div>
@@ -859,7 +862,6 @@ function footer(t, ctx) {
       <p class="foot-note">${esc(f.demoNote)}</p>
     </div>
   </div>
-  <p class="foot-giant" aria-hidden="true">PARALAXE</p>
 </footer>`;
 }
 
