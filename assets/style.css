@@ -1076,3 +1076,180 @@ html:not(.js-anim) .carro{display:none}
 /* O aviso do topo fica sempre na própria linha; títulos sem palavra solta no fim */
 .hero-copy .announce{display:flex;width:fit-content}
 .sec h2,.one-plans h2,.one-install h2,.one-faq h2,.ruby-copy h2,.contact h2,.foot-cta h2{text-wrap:balance}
+
+/* ============================================================
+   Site em páginas: início, Paralaxe One, sob medida e um por ramo
+   ============================================================ */
+/* Duas colunas com o título fixo à esquerda */
+.duas{display:grid;gap:36px}
+.duas>.sec-head{margin:0}
+.duas>.sec-head .btn{justify-self:start;margin-top:8px}
+@media (min-width:980px){
+  .duas{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:96px;align-items:start}
+  .duas>.sec-head{position:sticky;top:112px}
+}
+.nav a[aria-current="page"]:not(.btn){color:var(--text)}
+.link-seta{display:inline-flex;align-items:center;gap:8px;margin-top:22px;color:var(--text);font-weight:600;text-underline-offset:5px;min-height:44px}
+.link-seta .ico,.one-link .ico{width:1em;height:1em;vertical-align:-.12em}
+
+/* Abertura do início: dois caminhos */
+.caminhos{display:grid;gap:14px;margin-top:34px;max-width:680px}
+.caminho{position:relative;display:grid;gap:6px;padding:20px 22px;border-radius:18px;text-decoration:none;color:var(--text);background:rgba(var(--surface-rgb),.86);border:1px solid var(--border);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,background .25s}
+.caminho b{display:flex;align-items:center;justify-content:space-between;gap:12px;font:700 1.18rem/1.2 var(--f-display);letter-spacing:-.01em}
+.caminho b .ico{flex:none;width:1.1em;height:1.1em;transition:transform .25s}
+.caminho span{font-size:.95rem;color:var(--muted)}
+.caminho small{margin-top:6px;font-size:.84rem;color:var(--text)}
+.caminho:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.5)}
+.caminho:hover b .ico{transform:translateX(4px)}
+.caminho-one{background:linear-gradient(180deg,var(--accent-strong),var(--accent) 60%);border-color:transparent;color:#0b0a02;box-shadow:0 24px 50px -28px rgba(var(--accent-rgb),.7)}
+.caminho-one span{color:#3b3400}.caminho-one small{color:#0b0a02;font-weight:600}
+.caminho-one:hover{border-color:transparent}
+@media (min-width:640px){.caminhos{grid-template-columns:1fr 1fr}}
+.hero h1{margin-top:0;text-wrap:balance}
+.hero h1 .grad{animation:none;background:none;color:var(--accent);-webkit-text-fill-color:currentColor}
+
+/* Faixa amarela do One */
+.one-abre{margin-top:0}
+.one-abre .one-slab{padding-top:128px;margin-top:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 40px),0 100%)}
+.one h1#h-one{margin:0;font:700 clamp(2.4rem,6.4vw,5rem)/.98 var(--f-display);letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
+.one-pick-label{text-transform:none;letter-spacing:0;font-size:.98rem}
+.one-rodape{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;margin-top:34px}
+.one-rodape .one-note{margin:0}
+.one-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;flex-wrap:wrap}
+.page-home .one-slab{clip-path:polygon(0 56px,100% 0,100% calc(100% - 56px),0 100%);padding-bottom:120px}
+
+/* No celular, a tela que aparece é a do celular (a do computador ficava ilegível) */
+@media (max-width:699px){
+  .one-devices{padding:0;display:grid;justify-items:center}
+  .dev-laptop{display:none}
+  .dev-phone,.js-anim .one-devices .dev-phone{display:block;position:relative;right:auto;bottom:auto;width:min(272px,76vw);border-radius:34px;padding:9px;transform:none;opacity:1}
+  .op-real{border-radius:26px}
+  .one-stage{gap:30px;margin-top:26px}
+}
+
+/* Todos os ramos */
+.ramos-grade{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
+.ramos-grade a{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;padding:14px 18px 14px 22px;border-radius:14px;background:var(--surface);color:var(--text);text-decoration:none;font:600 1.02rem/1.25 var(--f-display);overflow:hidden;isolation:isolate;transition:color .25s}
+.ramos-grade a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);transform:translateX(calc(-100% + 6px));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ramos-grade a .ico{flex:none;width:1.1em;height:1.1em;opacity:.55;transition:transform .25s,opacity .25s}
+@media (hover:hover){.ramos-grade a:hover{color:#050505}.ramos-grade a:hover::before{transform:none}.ramos-grade a:hover .ico{opacity:1;transform:translateX(4px)}}
+.ramos-grade a:focus-visible{color:#050505}.ramos-grade a:focus-visible::before{transform:none}
+@media (min-width:600px){.ramos-grade{grid-template-columns:1fr 1fr;gap:12px}}
+@media (min-width:980px){.ramos-grade{grid-template-columns:repeat(3,1fr)}.ramos-grade a{min-height:78px;font-size:1.1rem}}
+@media (min-width:1536px){.ramos-grade{grid-template-columns:repeat(5,1fr)}.ramos-grade a{min-height:92px;font-size:1.05rem}}
+
+/* Sob medida no início: lista, sem cartões */
+.serv-lista{list-style:none;margin:0;padding:0}
+.serv-lista li{display:grid;grid-template-columns:28px 1fr;gap:20px;padding:24px 0;border-top:1px solid var(--border)}
+.serv-lista li:last-child{border-bottom:1px solid var(--border)}
+.serv-lista .ico{width:26px;height:26px;color:var(--accent);margin-top:2px}
+.serv-lista h3{font-size:1.25rem;margin:0 0 4px}
+.serv-lista p{margin:0;color:var(--muted)}
+
+/* Quem somos */
+.quem{position:relative;padding:112px 0;background:var(--bg-alt);border-block:1px solid rgba(var(--border-rgb),.5);overflow:hidden}
+.quem h2{font-size:clamp(1.9rem,4.8vw,3.9rem);line-height:1.06;letter-spacing:-.03em;max-width:20ch;text-wrap:balance}
+.quem-texto{margin:28px 0 0;max-width:58ch;font-size:clamp(1.05rem,1.8vw,1.28rem);line-height:1.6;color:var(--muted)}
+.quem dl{margin:64px 0 0;display:grid;gap:32px}
+.quem dl div{padding-top:20px;border-top:2px solid var(--accent)}
+.quem dt{font:700 1.2rem/1.25 var(--f-display);margin-bottom:8px}
+.quem dd{margin:0;color:var(--muted);max-width:42ch}
+@media (min-width:860px){.quem dl{grid-template-columns:repeat(3,1fr);gap:48px}}
+.page-home .sec-contact{padding-top:96px}
+
+/* Abertura da página sob medida */
+.sm-abre{position:relative;padding:136px 0 72px;overflow:hidden;background:radial-gradient(900px 600px at 88% 20%,rgba(var(--accent-rgb),.13),transparent 65%)}
+.sm-grid{display:grid;gap:56px;align-items:center}
+.sm-copy h1{font-size:clamp(2.3rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.035em;margin:0 0 22px;text-wrap:balance}
+.sm-telas{position:relative;perspective:1600px}
+.sm-telas .mock{box-shadow:0 50px 90px -40px #000,0 0 0 1px var(--border)}
+.sm-telas .mock:last-child{display:none}
+@media (min-width:980px){
+  .sm-abre{padding:168px 0 110px}
+  .sm-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px}
+  .sm-telas{min-height:520px}
+  .sm-telas .mock{position:absolute;width:82%;transform:rotateY(-14deg) rotateX(5deg)}
+  .sm-telas .mock:first-child{left:0;top:0;opacity:.75}
+  .sm-telas .mock:last-child{display:block;right:-4%;bottom:0}
+}
+
+/* ---------- página de um ramo ---------- */
+.ramo{--ink:#050505}
+.ramo-abre{position:relative;overflow:hidden;isolation:isolate;background:var(--na);color:var(--ink);padding:112px 0 84px;clip-path:polygon(0 0,100% 0,100% calc(100% - 40px),0 100%)}
+.ramo-grid{display:grid;gap:44px;align-items:center}
+.migalha{display:flex;flex-wrap:wrap;gap:10px;font-size:.94rem;font-weight:500;margin-bottom:22px}
+.migalha a{color:var(--ink);text-underline-offset:4px;padding:8px 0}
+.migalha span{padding:8px 0;opacity:.5}
+.ramo-abre h1{margin:0;font-size:clamp(2.3rem,6vw,4.7rem);line-height:1;letter-spacing:-.035em;text-wrap:balance}
+.ramo-sub{margin:22px 0 0;max-width:46ch;font-size:clamp(1.08rem,1.8vw,1.28rem);line-height:1.5;font-weight:500;color:color-mix(in srgb,var(--ink) 86%,var(--na))}
+.ramo-abre .one-trial{color:var(--ink)}
+.ramo-abre .dev-laptop{filter:drop-shadow(0 34px 40px rgba(0,0,0,.38))}
+@media (min-width:980px){
+  .ramo-abre{padding:148px 0 120px;clip-path:polygon(0 0,100% 0,100% calc(100% - 64px),0 100%)}
+  .ramo-grid{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:64px}
+  .ramo-abre .dev-laptop{margin-right:96px}
+}
+/* O dia: a hora é o que se lê primeiro */
+.ramo-dia ol{list-style:none;margin:0;padding:0}
+.ramo-dia li{display:grid;gap:10px;padding:30px 0;border-top:1px solid var(--border)}
+.ramo-dia li:first-child{border-top:0;padding-top:0}
+.ramo-dia time{font:700 clamp(2.1rem,4vw,3.2rem)/1 var(--f-display);letter-spacing:-.03em;color:var(--na);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ramo-dia h3{font-size:1.3rem;margin:0 0 6px}
+.ramo-dia li p{margin:0;color:var(--muted);max-width:52ch}
+@media (min-width:640px){.ramo-dia li{grid-template-columns:190px 1fr;gap:28px}}
+/* Segunda tela e recursos */
+.ramo-tela{background:var(--bg-alt);border-block:1px solid rgba(var(--border-rgb),.5)}
+.ramo-tela figure{margin:0}
+.janela{border-radius:18px;padding:1px;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--na) 60%,transparent),rgba(var(--border-rgb),.8) 40%);box-shadow:0 60px 120px -60px color-mix(in srgb,var(--na) 55%,transparent)}
+.janela img{display:block;width:100%;height:auto;border-radius:17px}
+.ramo-tela figcaption{margin-top:14px;font-size:.84rem;color:var(--muted)}
+.ramo-itens-t{margin:72px 0 26px;font-size:clamp(1.4rem,2.6vw,2rem)}
+.ramo-itens{margin:0;display:grid;gap:0 56px}
+.ramo-itens div{padding:22px 0;border-top:1px solid var(--border)}
+.ramo-itens dt{font:600 1.12rem/1.3 var(--f-display);margin-bottom:5px}
+.ramo-itens dd{margin:0;color:var(--muted)}
+@media (min-width:640px){.ramo-itens{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.ramo-itens{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:699px){
+  /* A tela do computador, no celular, mostra o miolo em tamanho legível */
+  .janela{aspect-ratio:1/1}
+  .janela img{width:auto;max-width:none;height:100%;margin-left:-32%}
+}
+/* O que o cliente vê */
+.ramo-link{padding:96px 0;overflow:hidden}
+.ramo-link-grid{display:grid;gap:44px;align-items:center;justify-items:center}
+.ramo-link h2{font-size:clamp(1.9rem,4.6vw,3.4rem);line-height:1.05;letter-spacing:-.03em;text-wrap:balance;margin-bottom:18px}
+.ramo-link .lead{font-size:clamp(1.06rem,1.7vw,1.24rem)}
+.ramo-fone{position:relative;width:min(300px,78vw);padding:10px;border-radius:44px;background:#121214;box-shadow:0 0 0 1px var(--border),0 70px 120px -50px color-mix(in srgb,var(--na) 70%,transparent)}
+.ramo-fone img{display:block;width:100%;height:auto;border-radius:35px}
+@media (min-width:980px){.ramo-link{padding:128px 0}.ramo-link-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:96px}.ramo-link-grid>:last-child{justify-self:start}.ramo-fone{width:340px}}
+/* Preços em linhas */
+.precos{list-style:none;margin:0;padding:0}
+.precos a{display:grid;grid-template-columns:1fr auto 20px;gap:18px;align-items:center;padding:24px 0;border-top:1px solid var(--border);text-decoration:none;color:var(--text);transition:padding .25s}
+.precos li:last-child a{border-bottom:1px solid var(--border)}
+.precos b{display:block;font:700 1.25rem/1.2 var(--f-display)}
+.precos span{color:var(--muted);font-size:.93rem}
+.precos p{margin:0;white-space:nowrap;color:var(--muted);font-size:.93rem}
+.precos strong{font:700 1.6rem/1 var(--f-display);color:var(--text);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.precos .ico{width:20px;height:20px;color:var(--na)}
+@media (hover:hover){.precos a:hover{padding-left:10px}}
+@media (max-width:519px){.precos a{grid-template-columns:1fr 20px}.precos div{grid-column:1}.precos p{grid-column:1;grid-row:2}.precos .ico{grid-column:2;grid-row:1/3}}
+.page-ramo .one-faq{padding:32px 0 96px}
+
+/* Leitura: nada abaixo de 12 px nas telas de exemplo do computador e alvos de toque maiores */
+@media (min-width:700px){.mock{--menor:.75rem}.k-nome,.k-foot em,.a-tile span,.p-row,.p-head,.mock-bar span,.m-label{font-size:max(.75rem,1em)}}
+.foot-col a{display:inline-block;padding:7px 0;min-height:36px}
+.foot-col ul{gap:2px}
+.ruby-eyebrow{text-transform:none;letter-spacing:0;font-size:1rem}
+@media (prefers-reduced-motion:reduce){.ramos-grade a::before,.caminho,.precos a{transition:none}}
+
+/* Páginas que abrem coloridas: cabeçalho sempre preto */
+.page-one .site-header,.page-ramo .site-header{background:var(--bg);border-color:transparent}
+.one-actions .one-link{display:inline-block;line-height:1.3;padding:10px 0}
+@media (min-width:1536px){.one-pick{gap:7px}.one-pick button{padding:0 12px;font-size:.86rem}}
+@media (min-width:980px){.quem-topo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:96px;align-items:end}.quem-texto{margin:0}}
+.site-footer:not(:has(.foot-cta)){border-top:1px solid rgba(var(--border-rgb),.5)}
+.sm-telas.proj{display:block}
+@media (min-width:980px){.sm-telas .mock:first-child{top:-10px}.sm-telas .mock:last-child{bottom:-10px;right:0}}
+/* Tablet: os três planos não cabem lado a lado; celular pequeno: a tela de exemplo encolhe com a coluna */
+@media (max-width:979px){.plans{grid-template-columns:minmax(0,1fr);max-width:620px;margin-inline:auto}.proj{grid-template-columns:minmax(0,1fr)}}

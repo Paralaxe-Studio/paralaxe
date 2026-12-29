@@ -27,6 +27,46 @@ module.exports = {
     { id: "sistemas", label: "Systems" },
     { id: "como-trabalhamos", label: "How we work" },
   ],
+  paginas: {
+    one: { slug: "paralaxe-one", title: "Paralaxe One: business app for your industry, from R$ 149.90/month", description: "Scheduling, sales, work orders, cash register and inventory in one app that comes ready for your industry. 7-day free trial, no card." },
+    custom: { slug: "custom-software", title: "Custom software, websites, apps and AI | {seoBrand}", description: "Management systems, websites, apps and AI agents built around the way your company works. See examples and request a quote." },
+  },
+  menu: [
+    { to: "one", label: "Paralaxe One" },
+    { to: "custom", label: "Custom software" },
+    { to: "quem", label: "About us" },
+  ],
+  caminhos: {
+    one: { titulo: "I want the ready-made app", texto: "Paralaxe One: pick your business type and start today.", nota: "From R$ 149.90/month, with a 7-day free trial" },
+    custom: { titulo: "I want something custom", texto: "A system, website or app built for your company.", nota: "Quote after a conversation" },
+  },
+  oneResumo: { conhecer: "See it for", tudo: "See everything in Paralaxe One", mais: "See plans and features" },
+  servicos: {
+    title: "When off-the-shelf doesn't fit, we build it.",
+    text: "Some businesses have their own way of working. For them, we design the system from scratch, with the screens and steps the team already knows.",
+    cta: "See what we build",
+    lista: [
+      ["system", "Management systems", "From order to finance, shaped to your operation."],
+      ["site", "Websites", "Fast, easy to find and connected to your calendar."],
+      ["mobile", "Apps", "For Android and installable on iPhone, no store needed."],
+      ["bot", "AI agents", "They answer on WhatsApp and call a person when needed."],
+      ["bolt", "Automations", "Reminders, billing and reports that go out on their own."],
+    ],
+  },
+  quem: {
+    title: "Paralaxe is a software company from Mogi das Cruzes, Brazil.",
+    text: "Parallax is the difference you notice when you look at the same thing from another point. That is how we start every project: from the side of the person who opens the shop, serves the customer and closes the register.",
+    pontos: [
+      ["You talk to who builds it", "You speak directly with the people who develop. No call center, no relayed messages."],
+      ["Our own product, live", "Paralaxe One is ours, from the first screen to the server. What we learn there goes into custom projects."],
+      ["Agreed in writing", "Scope, deadline and price are clear before we start. Your data is yours and can be exported any time."],
+    ],
+  },
+  sobMedida: {
+    title: "The system that follows the way you work.",
+    sub: "Management systems, websites, apps and AI agents built from scratch for your company. More complete than a generic program, without the price of a large agency.",
+    ver: "See examples",
+  },
   cta: "Request a quote",
   hero: {
     eyebrow: "Custom software",
@@ -140,8 +180,8 @@ module.exports = {
       {
         key: "crm",
         tag: "Any industry",
-        title: "Generic CRM",
-        text: "A starting point to track contacts, opportunities and sales conversations, which can be shaped around each company's sales process.",
+        title: "Sales CRM",
+        text: "Track contacts, opportunities and sales conversations, with the stages your company actually uses.",
         features: ["Contacts and companies", "Opportunity pipeline", "Interaction history", "Tasks and reminders"],
         gains: ["No forgotten opportunity: every contact has a next step", "The whole team's pipeline on one screen"],
       },
@@ -294,7 +334,7 @@ module.exports = {
   },
   privacy: {
     title: "Privacy policy",
-    updated: "Last updated: November 2026",
+    updated: "Last updated: December 2026",
     // Aviso de texto provisório (deixe "" para não exibir).
     draftNote: "",
     sections: [
@@ -307,7 +347,7 @@ module.exports = {
       {
         h: "What data we process",
         p: [
-          "The site requires no sign-up and uses no analytics or advertising tools. We do not collect personal data through browsing.",
+          "The site requires no sign-up and has no advertising. To know how many visits each page gets, we use Cloudflare Web Analytics, which uses no cookies and does not identify you: it shows aggregate numbers such as page views, country, device type and where the visit came from.",
           "The contact form only builds a message and opens your WhatsApp or email app. Nothing you type is sent to us or stored by the site until you send the message yourself.",
           "We store only your language preference, locally in your browser, so the site opens in the language you chose. That information is not sent to us.",
         ],

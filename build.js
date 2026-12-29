@@ -221,7 +221,7 @@ ${alts}
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:locale" content="${t.ogLocale}">
-<meta property="og:image" content="${cfg.siteUrl.replace(/\/$/, "")}/assets/og.jpg">
+<meta property="og:image" content="${BASE}/assets/${ctx.og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -237,21 +237,26 @@ ${fontPre}
 }
 
 function header(t, ctx) {
-  const { homeHref, anchor, switchHref } = ctx;
-  const links =
-    `<a class="nav-one" href="${anchor(t.one.id)}">${esc(t.one.nav)}<span class="nav-new">${esc(t.one.navBadge)}</span></a>` +
-    t.nav.map((n) => `<a href="${anchor(n.id)}">${esc(n.label)}</a>`).join("");
+  const links = t.menu
+    .map((m) => `<a href="${ctx.ir(m.to)}"${m.to === "one" ? ' class="nav-one"' : ""}${ctx.aqui === m.to ? ' aria-current="page"' : ""}>${esc(m.label)}${m.to === "one" ? `<span class="nav-new">${esc(t.one.navBadge)}</span>` : ""}</a>`)
+    .join("");
+  // Nas páginas do app, o botão principal é testar; no resto do site, pedir orçamento.
+  const doApp = ctx.pagina === "one" || ctx.pagina === "ramo";
+  const testar = appLink(ctx.ramo, null, "topo");
+  const cta = doApp
+    ? `<a class="btn btn-sm nav-cta" href="${esc(testar)}" target="_blank" rel="noopener">${esc(t.one.navTry)}</a>`
+    : `<a class="btn btn-sm nav-cta" href="${ctx.anchor("contato")}">${esc(t.cta)}</a>`;
   return `<a class="skip" href="#main">${esc(t.ui.skip)}</a>
-<header class="site-header" id="top">
+<header class="site-header${ctx.pagina === "home" ? "" : " past-hero"}" id="top">
   <div class="wrap bar">
-    <a class="logo" href="${homeHref}" aria-label="${esc(cfg.brand.name)} — ${esc(t.ui.home)}">${logo(t).replace(/ASSETS\//g, ctx.up + "assets/")}</a>
+    <a class="logo" href="${ctx.homeHref}" aria-label="${esc(cfg.brand.name)} — ${esc(t.ui.home)}">${logo(t).replace(/ASSETS\//g, ctx.up + "assets/")}</a>
     <nav class="nav" id="nav" aria-label="Principal">
       ${links}
-      <a class="btn btn-sm nav-cta" href="${anchor("contato")}">${esc(t.cta)}</a>
+      ${cta}
     </nav>
     <div class="bar-end">
-      ${cfg.one.appUrl ? `<a class="btn btn-sm bar-try" href="${esc(cfg.one.appUrl.replace(/\/$/, "") + cfg.one.signupPath)}?utm_source=site&amp;utm_medium=topo" aria-label="${esc(t.one.navTryLabel)}" tabindex="-1">${esc(t.one.navTry)}</a>` : ""}
-      <a class="lang" href="${switchHref}" hreflang="${t.lang === "pt" ? "en" : "pt"}" lang="${t.lang === "pt" ? "en" : "pt"}" data-lang-switch="${t.lang === "pt" ? "en" : "pt"}" aria-label="${esc(t.ui.switchLabel)}">${ICONS.globe}<span>${esc(t.ui.switchCode)}</span></a>
+      <a class="btn btn-sm bar-try" href="${esc(testar)}" aria-label="${esc(t.one.navTryLabel)}"${ctx.pagina === "home" ? ' tabindex="-1"' : ""}>${esc(t.one.navTry)}</a>
+      <a class="lang" href="${ctx.switchHref}" hreflang="${t.lang === "pt" ? "en" : "pt"}" lang="${t.lang === "pt" ? "en" : "pt"}" data-lang-switch="${t.lang === "pt" ? "en" : "pt"}" aria-label="${esc(t.ui.switchLabel)}">${ICONS.globe}<span>${esc(t.ui.switchCode)}</span></a>
       <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="${esc(t.ui.menu)}" data-open="${esc(t.ui.menu)}" data-close="${esc(t.ui.menuClose)}"><span></span><span></span></button>
     </div>
   </div>
@@ -260,22 +265,18 @@ function header(t, ctx) {
 
 function sectionHead(eyebrow, title, intro) {
   return `<div class="sec-head" data-reveal>
-    <p class="eyebrow">${esc(eyebrow)}</p>
     <h2>${esc(title)}</h2>
     ${intro ? `<p class="lead">${esc(intro)}</p>` : ""}
   </div>`;
 }
 
 /* ---------- Paralaxe One: o app de gestão, com troca de ramo e planos ---------- */
-function oneLinks(o, niche, plan) {
-  if (cfg.one.appUrl) {
-    const base = cfg.one.appUrl.replace(/\/$/, "") + cfg.one.signupPath;
-    // utm: o painel da Paralaxe mostra quantos cadastros vieram do site, e de qual parte.
-    return `${base}?nicho=${encodeURIComponent(niche.key)}${plan ? `&plano=${plan.key}` : ""}&utm_source=site&utm_medium=${plan ? "planos" : "ramos"}`;
-  }
-  const msg = plan ? o.waPlan.replace("{plan}", plan.name) : o.waMessage.replace("{niche}", niche.name);
-  return `https://wa.me/${cfg.contact.whatsapp}?text=${encodeURIComponent(msg)}`;
+/* Cadastro do app. O utm diz ao painel da Paralaxe de qual parte do site veio o cadastro. */
+function appLink(ramoKey, planKey, origem) {
+  const base = cfg.one.appUrl.replace(/\/$/, "") + cfg.one.signupPath;
+  return `${base}?${ramoKey ? `nicho=${encodeURIComponent(ramoKey)}&` : ""}${planKey ? `plano=${planKey}&` : ""}utm_source=site&utm_medium=${origem}`;
 }
+const oneLinks = (o, niche, plan) => appLink(niche.key, plan && plan.key, plan ? "planos" : "ramos");
 
 function oneScreen(o, n) {
   return `<div class="dev-laptop">
@@ -290,13 +291,60 @@ function oneScreen(o, n) {
     </div>`;
 }
 
-function one(t, ctx) {
+/* Ramo do app -> endereço da página dele (só em português). */
+const RAMOS = require("./content/ramos.pt.js");
+const ramoHref = (ctx, key) => (ctx.lang === "pt" && RAMOS[key] ? `${ctx.raiz}${RAMOS[key].slug}/` : "");
+
+/* Faixa amarela: escolher o ramo e ver o app. Na página do One ela é a abertura (h1). */
+function oneVitrine(t, ctx) {
   const o = t.one;
   const n0 = o.niches[0];
+  const abre = ctx.pagina === "one";
+  const H = abre ? "h1" : "h2";
   const tabs = o.niches
     .map((n, i) => `<button type="button" role="tab" id="one-tab-${n.key}" aria-controls="one-stage" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-niche="${n.key}" style="--c:${n.color}"><i aria-hidden="true"></i>${esc(n.name)}</button>`)
     .join("");
-  const data = o.niches.map((n) => ({ ...n, href: oneLinks(o, n) }));
+  const data = o.niches.map((n) => ({ key: n.key, name: n.name, color: n.color, ready: n.ready, href: oneLinks(o, n), pagina: ramoHref(ctx, n.key) }));
+  const segundo = ctx.lang === "pt"
+    ? `<a class="one-link" data-one-pagina href="${data[0].pagina}">${esc(t.oneResumo.conhecer)} <span data-one="name">${esc(n0.name)}</span></a>`
+    : `<a class="one-link" href="${ctx.ir("planos")}">${esc(o.ctaPlans)}</a>`;
+  return `<section class="one${abre ? " one-abre" : ""}" id="${o.id}" aria-labelledby="h-one" style="--na:${n0.color}">
+  <div class="one-slab">
+    <svg class="one-ring" viewBox="0 0 512 512" aria-hidden="true"><path d="M 370.1 289.5 A 124 124 0 1 1 290.4 151.5" fill="none" stroke-width="52"/><polygon points="196,334 270,282 446,78 368,78"/></svg>
+    <div class="wrap">
+      <div class="one-head"${abre ? "" : " data-reveal"}>
+        <p class="one-kicker"><img src="${ctx.up}assets/one-mark.svg" alt="" width="44" height="44"><span><b>Paralaxe One</b>${esc(o.kicker)}</span></p>
+        <${H} id="h-one">${esc(o.title)}</${H}>
+        <p class="one-sub">${esc(o.sub)}</p>
+      </div>
+      <p class="one-pick-label" id="one-pick-label">${esc(o.pickLabel)}</p>
+      <div class="one-pick" role="tablist" aria-labelledby="one-pick-label">${tabs}</div>
+      <div class="one-stage" id="one-stage" role="tabpanel" aria-labelledby="one-tab-${n0.key}">
+        <div class="one-devices" aria-hidden="true">${oneScreen(o, n0).replace(/ASSETS\//g, ctx.up + "assets/")}</div>
+        <div class="one-ready" aria-live="polite">
+          <h3>${esc(o.readyTitle)} <span data-one="name">${esc(n0.name)}</span></h3>
+          <ul data-one="ready">${n0.ready.map((x) => `<li>${ICONS.check}<span>${esc(x)}</span></li>`).join("")}</ul>
+          <div class="one-actions">
+            <a class="btn btn-dark" data-one="try" href="${esc(data[0].href)}" target="_blank" rel="noopener"><span>${esc(o.ctaTry)}</span>${ICONS.arrow}</a>
+            ${segundo}
+          </div>
+          <p class="one-trial">${ICONS.check}${esc(o.trial)}</p>
+        </div>
+      </div>
+      <div class="one-rodape">
+        <p class="one-note">${esc(o.mockNote)}</p>
+        ${abre ? "" : `<a class="one-link" href="${ctx.ir("one")}">${esc(t.oneResumo.mais)} ${ICONS.arrow}</a>`}
+      </div>
+    </div>
+    <script type="application/json" id="one-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
+  </div>
+</section>`;
+}
+
+/* Miolo da página do Paralaxe One: ramos, Ruby, planos, instalar e dúvidas. */
+function oneMiolo(t, ctx) {
+  const o = t.one;
+  const n0 = o.niches[0];
   const plans = o.plans
     .map((p, i) => `<article class="plan${p.popular ? " plan-pop" : ""}" data-reveal style="--d:${i * 90}ms">
       ${p.popular ? `<span class="plan-flag">${esc(o.popular)}</span>` : ""}
@@ -323,34 +371,8 @@ function one(t, ctx) {
           ${o.compare.map((g) => `<tbody><tr class="cmp-group"><th scope="rowgroup" colspan="${o.plans.length + 1}"><span>${esc(g.group)}</span></th></tr>${g.rows.map(([label, ...vals]) => `<tr><th scope="row">${esc(label)}</th>${vals.map((v, k) => `<td${o.plans[k].popular ? ' class="cmp-pop"' : ""}>${cell(v)}</td>`).join("")}</tr>`).join("")}</tbody>`).join("")}
         </table></div>
       </details>` : "";
-  return `<section class="one" id="${o.id}" aria-labelledby="h-one" style="--na:${n0.color}">
-  <div class="one-slab">
-    <svg class="one-ring" viewBox="0 0 512 512" aria-hidden="true"><path d="M 370.1 289.5 A 124 124 0 1 1 290.4 151.5" fill="none" stroke-width="52"/><polygon points="196,334 270,282 446,78 368,78"/></svg>
-    <div class="wrap">
-      <div class="one-head" data-reveal>
-        <p class="one-kicker"><img src="${ctx.up}assets/one-mark.svg" alt="" width="44" height="44"><span><b>Paralaxe One</b>${esc(o.kicker)}</span></p>
-        <h2 id="h-one">${esc(o.title)}</h2>
-        <p class="one-sub">${esc(o.sub)}</p>
-      </div>
-      <p class="one-pick-label" id="one-pick-label" data-reveal>${esc(o.pickLabel)}</p>
-      <div class="one-pick" role="tablist" aria-labelledby="one-pick-label" data-reveal>${tabs}</div>
-      <div class="one-stage" id="one-stage" role="tabpanel" aria-labelledby="one-tab-${n0.key}">
-        <div class="one-devices" aria-hidden="true" data-reveal>${oneScreen(o, n0).replace(/ASSETS\//g, ctx.up + "assets/")}</div>
-        <div class="one-ready" data-reveal style="--d:120ms" aria-live="polite">
-          <h3>${esc(o.readyTitle)} <span data-one="name">${esc(n0.name)}</span></h3>
-          <ul data-one="ready">${n0.ready.map((x) => `<li>${ICONS.check}<span>${esc(x)}</span></li>`).join("")}</ul>
-          <p class="one-meta">${esc(o.setup)}</p>
-          <div class="one-actions">
-            <a class="btn btn-dark" data-one="try" href="${esc(data[0].href)}" target="_blank" rel="noopener"><span>${esc(o.ctaTry)}</span>${ICONS.arrow}</a>
-            <a class="one-link" href="#planos">${esc(o.ctaPlans)}</a>
-          </div>
-          <p class="one-trial">${ICONS.check}${esc(o.trial)} · ${esc(o.devices)}</p>
-        </div>
-      </div>
-      <p class="one-note">${esc(o.mockNote)}</p>
-    </div>
-    <script type="application/json" id="one-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
-  </div>
+  return `<div class="one one-miolo">
+  ${ramosGrade(t, ctx)}
   ${oneRuby(o)}
   <div class="one-plans" id="planos">
     <div class="wrap">
@@ -366,8 +388,79 @@ function one(t, ctx) {
   </div>
   ${oneInstall(o, ctx)}
   ${oneFaq(o)}
-</section>`;
+</div>`;
 }
+
+/* Todos os ramos, cada um com a sua cor e a sua página. */
+function ramosGrade(t, ctx, fora) {
+  if (ctx.lang !== "pt") return "";
+  const itens = t.one.niches
+    .filter((n) => n.key !== fora)
+    .map((n) => `<li><a href="${ramoHref(ctx, n.key)}" style="--c:${n.color}"><span>${esc(n.name)}</span>${ICONS.arrow}</a></li>`)
+    .join("");
+  return `<section class="sec ramos" id="ramos" aria-labelledby="h-ramos"><div class="wrap">
+    ${sectionHead("", fora ? t.ramo.outros : t.ramosGrade.title, fora ? "" : t.ramosGrade.text).replace("<h2>", '<h2 id="h-ramos">')}
+    <ul class="ramos-grade">${itens}</ul>
+  </div></section>`;
+}
+
+/* ---------- página de um ramo: abre com a cor dele, como o link público do app ---------- */
+function paginaRamo(t, ctx, key) {
+  const n = t.one.niches.find((x) => x.key === key);
+  const p = RAMOS[key];
+  const k = t.ramo;
+  const troca = (x) => x.replace(/\{para\}/g, p.para);
+  const img = `${ctx.up}assets/one-telas/`;
+  const testar = esc(appLink(key, null, "pagina-ramo"));
+  return `<main id="main" class="ramo" style="--na:${n.color}">
+  <section class="ramo-abre" aria-labelledby="h-ramo">
+    <svg class="one-ring" viewBox="0 0 512 512" aria-hidden="true"><path d="M 370.1 289.5 A 124 124 0 1 1 290.4 151.5" fill="none" stroke-width="52"/><polygon points="196,334 270,282 446,78 368,78"/></svg>
+    <div class="wrap ramo-grid">
+      <div class="ramo-copy">
+        <nav class="migalha" aria-label="Você está em"><a href="${ctx.ir("one")}">Paralaxe One</a><span aria-hidden="true">/</span><a href="${ctx.ir("ramos")}">${esc(k.voltar)}</a></nav>
+        <h1 id="h-ramo">${esc(troca(k.h1)).replace("lava-jato", '<span style="white-space:nowrap">lava-jato</span>')}</h1>
+        <p class="ramo-sub">${esc(p.sub)}</p>
+        <div class="one-actions">
+          <a class="btn btn-dark" href="${testar}" target="_blank" rel="noopener"><span>${esc(t.one.ctaTry)}</span>${ICONS.arrow}</a>
+          <a class="one-link" href="#planos">${esc(t.one.ctaPlans)}</a>
+        </div>
+        <p class="one-trial">${ICONS.check}${esc(t.one.trial)}</p>
+      </div>
+      <div class="one-devices ligado" aria-hidden="true">${oneScreen(t.one, n).replace(/ASSETS\//g, ctx.up + "assets/").replace(/ loading="lazy"/g, "")}</div>
+    </div>
+  </section>
+  <section class="sec ramo-dia" aria-labelledby="h-dia"><div class="wrap duas">
+    ${sectionHead("", k.dia).replace("<h2>", '<h2 id="h-dia">')}
+    <ol>${p.dia.map(([h, a, x]) => `<li data-reveal><time>${esc(h)}</time><div><h3>${esc(a)}</h3><p>${esc(x)}</p></div></li>`).join("")}</ol>
+  </div></section>
+  <section class="sec ramo-tela" aria-labelledby="h-tela"><div class="wrap">
+    ${sectionHead("", p.tela[0], p.tela[1]).replace("<h2>", '<h2 id="h-tela">')}
+    <figure data-reveal><div class="janela"><img src="${img}${key}-2.webp" alt="Tela do Paralaxe One para ${esc(p.para)}, com dados fictícios" width="1440" height="900" loading="lazy" decoding="async"></div><figcaption>${esc(t.one.mockNote)}</figcaption></figure>
+    <h3 class="ramo-itens-t">${esc(k.itens)}</h3>
+    <dl class="ramo-itens">${p.itens.map(([a, x]) => `<div><dt>${esc(a)}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>
+  </div></section>
+  <section class="ramo-link" aria-labelledby="h-link"><div class="wrap ramo-link-grid">
+    <div class="ramo-fone" data-reveal><img src="${img}link/${key}.webp" alt="O que o cliente vê pelo link, com dados fictícios" width="520" height="1067" loading="lazy" decoding="async"></div>
+    <div data-reveal>
+      <h2 id="h-link">${esc(p.cliente[0])}</h2>
+      <p class="lead">${esc(p.cliente[1])}</p>
+    </div>
+  </div></section>
+  <section class="sec" id="planos" aria-labelledby="h-planos"><div class="wrap duas">
+    ${sectionHead("", k.planos, k.planosTexto).replace("<h2>", '<h2 id="h-planos">')}
+    <div data-reveal>
+      <ul class="precos">${t.one.plans.map((q) => `<li><a href="${esc(appLink(key, q.key, "pagina-ramo"))}" target="_blank" rel="noopener"><div><b>${esc(q.name)}</b><span>${esc(q.for)}</span></div><p>R$ <strong>${esc(q.price)}</strong>${esc(t.one.perMonth)}</p>${ICONS.arrow}</a></li>`).join("")}</ul>
+      <a class="link-seta" href="${ctx.ir("planos")}">${esc(k.planosLink)} ${ICONS.arrow}</a>
+    </div>
+  </div></section>
+  <div class="one-faq"><div class="wrap faq-grid">
+    ${sectionHead("", k.faq)}
+    <div class="faq" data-reveal>${faqItens([...p.faq, ...t.one.faq.items.slice(0, 3)])}</div>
+  </div></div>
+  ${ramosGrade(t, ctx, key)}
+  </main>`;
+}
+
 
 /* ---------- Ruby AI: a agente do app (mesma gema do app, desenhada aqui) ---------- */
 function rubyGem() {
@@ -470,6 +563,8 @@ function oneInstall(o, ctx) {
   </div>`;
 }
 
+const faqItens = (itens) => itens.map(([q, a]) => `<details><summary><span>${esc(q)}</span><i aria-hidden="true"></i></summary><p>${esc(a)}</p></details>`).join("");
+
 /* Dúvidas frequentes: <details> nativo (funciona sem JavaScript e com teclado). */
 function oneFaq(o) {
   const f = o.faq;
@@ -477,9 +572,7 @@ function oneFaq(o) {
   return `<div class="one-faq" id="duvidas">
     <div class="wrap faq-grid">
       ${sectionHead(f.kicker, f.title)}
-      <div class="faq" data-reveal>${f.items
-        .map(([q, a]) => `<details><summary><span>${esc(q)}</span><i aria-hidden="true"></i></summary><p>${esc(a)}</p></details>`)
-        .join("")}</div>
+      <div class="faq" data-reveal>${faqItens(f.items)}</div>
     </div>
   </div>`;
 }
@@ -492,18 +585,45 @@ function hero(t, ctx) {
   ${cidade()}
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <a class="announce" href="${ctx.anchor(t.one.id)}" data-reveal><span class="announce-tag">${esc(t.one.announce.tag)}</span><span class="announce-text">${esc(t.one.announce.text)}</span><span class="announce-cta">${esc(t.one.announce.cta)}${ICONS.arrow}</span></a>
-      <p class="eyebrow" data-reveal>${esc(h.eyebrow)}</p>
       <h1 id="hero-title" data-reveal style="--d:80ms">${esc(h.title[0])} <span class="grad">${esc(h.title[1])}</span></h1>
       <p class="hero-sub" data-reveal style="--d:160ms">${esc(h.sub)}</p>
-      <div class="hero-actions" data-reveal style="--d:240ms">
-        <a class="btn" href="${ctx.anchor("contato")}"><span>${esc(t.cta)}</span>${ICONS.arrow}</a>
-        <a class="btn btn-ghost" href="${ctx.anchor("sistemas")}">${esc(h.secondary)}</a>
+      <div class="caminhos" data-reveal style="--d:240ms">
+        ${["one", "custom"].map((k) => `<a class="caminho caminho-${k}" href="${ctx.ir(k)}"><b>${esc(t.caminhos[k].titulo)}${ICONS.arrow}</b><span>${esc(t.caminhos[k].texto)}</span><small>${esc(t.caminhos[k].nota)}</small></a>`).join("")}
       </div>
-      <ul class="chips" data-reveal style="--d:320ms">${h.chips.map((c) => `<li>${ICONS.check}${esc(c)}</li>`).join("")}</ul>
     </div>
   </div>
 </section>`;
+}
+
+/* Início: sob medida, em lista (a página própria tem o detalhe). */
+function servicos(t, ctx) {
+  const v = t.servicos;
+  return `<section class="sec servicos" id="o-que-fazemos" aria-labelledby="h-serv"><div class="wrap duas">
+    <div class="sec-head" data-reveal><h2 id="h-serv">${esc(v.title)}</h2><p class="lead">${esc(v.text)}</p><a class="btn btn-ghost" href="${ctx.ir("custom")}"><span>${esc(v.cta)}</span>${ICONS.arrow}</a></div>
+    <ul class="serv-lista" data-reveal>${v.lista.map(([ic, a, x]) => `<li>${ICONS[ic]}<div><h3>${esc(a)}</h3><p>${esc(x)}</p></div></li>`).join("")}</ul>
+  </div></section>`;
+}
+
+function quem(t) {
+  const q = t.quem;
+  return `<section class="quem" id="quem-somos" aria-labelledby="h-quem"><div class="wrap">
+    <div class="quem-topo"><h2 id="h-quem" data-reveal>${esc(q.title)}</h2>
+    <p class="quem-texto" data-reveal>${esc(q.text)}</p></div>
+    <dl data-reveal>${q.pontos.map(([a, x]) => `<div><dt>${esc(a)}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>
+  </div></section>`;
+}
+
+/* Abertura da página de sistemas sob medida: duas telas nossas em perspectiva. */
+function sobMedidaAbre(t, ctx) {
+  const m = t.sobMedida;
+  return `<section class="sm-abre" aria-labelledby="h-sm"><div class="wrap sm-grid">
+    <div class="sm-copy">
+      <h1 id="h-sm">${esc(m.title)}</h1>
+      <p class="hero-sub">${esc(m.sub)}</p>
+      <div class="hero-actions"><a class="btn" href="#contato"><span>${esc(t.cta)}</span>${ICONS.arrow}</a><a class="btn btn-ghost" href="#sistemas">${esc(m.ver)}</a></div>
+    </div>
+    <div class="sm-telas proj-visual proj" data-reveal aria-hidden="true">${MOCKS.crm(t, "")}${MOCKS.pharmacy(t, "")}</div>
+  </div></section>`;
 }
 
 function what(t) {
@@ -627,9 +747,10 @@ function games(t) {
 </section>`;
 }
 
-function waFloat(t) {
+function waFloat(t, ctx) {
   const c = t.contact;
-  const wa = `https://wa.me/${cfg.contact.whatsapp}?text=${encodeURIComponent(c.waMessage)}`;
+  const msg = ctx.ramo ? t.ramo.waMsg.replace("{para}", RAMOS[ctx.ramo].para) : c.waMessage;
+  const wa = `https://wa.me/${cfg.contact.whatsapp}?text=${encodeURIComponent(msg)}`;
   return `<a class="wa-float" href="${wa}" target="_blank" rel="noopener" aria-label="${esc(c.whatsapp)}" title="${esc(c.whatsapp)}">${ICONS.wa}</a>`;
 }
 
@@ -682,7 +803,6 @@ function contact(t) {
   <div class="wrap">
     <div class="contact" data-reveal>
       <div class="contact-copy">
-        <p class="eyebrow">${esc(c.eyebrow)}</p>
         <h2 id="h-contact">${esc(c.title)}</h2>
         <p class="lead">${esc(c.text)}</p>
         <p class="contact-note">${esc(c.note)}</p>
@@ -724,10 +844,10 @@ function footer(t, ctx) {
   const col = (titulo, itens) => `<nav class="foot-col" aria-label="${esc(titulo)}"><p>${esc(titulo)}</p><ul>${itens.filter(Boolean).map(([href, txt, ext, attrs]) => `<li><a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ""}${attrs || ""}>${esc(txt)}</a></li>`).join("")}</ul></nav>`;
   return `<footer class="site-footer">
   <div class="wrap foot">
-    ${f.ctaTitle ? `<div class="foot-cta" data-reveal>
-      <div><h2>${esc(f.ctaTitle)}</h2><p>${esc(f.ctaSub)}</p></div>
+    ${ctx.pagina === "one" || ctx.pagina === "ramo" ? `<div class="foot-cta" data-reveal>
+      <div><h2>${esc(ctx.ramo ? t.ramo.ctaTitulo : f.ctaTitle)}</h2><p>${esc(ctx.ramo ? t.ramo.ctaTexto : f.ctaSub)}</p></div>
       <div class="foot-cta-acoes">
-        ${app ? `<a class="btn" href="${esc(app + cfg.one.signupPath + "?utm_source=site&utm_medium=rodape")}" target="_blank" rel="noopener"><span>${esc(f.ctaTry)}</span>${ICONS.arrow}</a>` : ""}
+        ${app ? `<a class="btn" href="${esc(appLink(ctx.ramo, null, "rodape"))}" target="_blank" rel="noopener"><span>${esc(f.ctaTry)}</span>${ICONS.arrow}</a>` : ""}
         <a class="btn btn-ghost" href="${ctx.anchor("contato")}">${esc(f.ctaQuote)}</a>
       </div>
     </div>` : ""}
@@ -735,9 +855,9 @@ function footer(t, ctx) {
       <div class="foot-brand"><a class="logo" href="${ctx.homeHref}" aria-label="${esc(cfg.brand.name)}">${logo(t).replace(/ASSETS\//g, ctx.up + "assets/")}</a>
         ${f.blurb ? `<p class="foot-blurb">${esc(f.blurb)}</p>` : ""}
         ${socials ? `<div class="foot-social">\n        ${socials}\n      </div>` : ""}</div>
-      ${f.links ? col(f.colOne, [[ctx.anchor("paralaxe-one"), f.links.ramos], [ctx.anchor("planos"), f.links.planos], [ctx.anchor("instalar"), f.links.instalar], [ctx.anchor("duvidas"), f.links.duvidas], app && [app + "/entrar", f.links.entrar, true]]) : ""}
-      ${f.links ? col(f.colServices, [[ctx.anchor("sistemas"), f.links.sistemas], [ctx.anchor("o-que-fazemos"), f.links.servicos], [ctx.anchor("como-trabalhamos"), f.links.como]]) : ""}
-      ${f.links ? col(f.colCompany, [[ctx.anchor("contato"), f.links.contato], [ctx.privacyHref, f.privacy], [ctx.switchHref, t.ui.switchTo, false, ` data-lang-switch="${t.lang === "pt" ? "en" : "pt"}" hreflang="${t.lang === "pt" ? "en" : "pt"}" lang="${t.lang === "pt" ? "en" : "pt"}"`]]) : ""}
+      ${col(f.colOne, [[ctx.ir("one"), t.menu[0].label], ctx.lang === "pt" && [ctx.ir("ramos"), f.links.ramos], [ctx.ir("planos"), f.links.planos], [ctx.ir("instalar"), f.links.instalar], [ctx.ir("duvidas"), f.links.duvidas], app && [app + "/entrar", f.links.entrar, true]])}
+      ${col(f.colServices, [[ctx.ir("sistemas"), f.links.sistemas], [ctx.ir("o-que-fazemos"), f.links.servicos], [ctx.ir("como-trabalhamos"), f.links.como]])}
+      ${col(f.colCompany, [[ctx.ir("quem"), t.menu[t.menu.length - 1].label], [ctx.anchor("contato"), f.links.contato], [ctx.privacyHref, f.privacy], [ctx.switchHref, t.ui.switchTo, false, ` data-lang-switch="${t.lang === "pt" ? "en" : "pt"}" hreflang="${t.lang === "pt" ? "en" : "pt"}" lang="${t.lang === "pt" ? "en" : "pt"}"`]])}
     </div>
     <div class="foot-bottom">
       <p>© ${cfg.year} ${esc(cfg.brand.legalName)}. ${esc(f.rights)}</p>
@@ -748,71 +868,102 @@ function footer(t, ctx) {
 </footer>`;
 }
 
-/* ---------- páginas ---------- */
-function urls(lang, page) {
-  const other = cfg.languages.find((l) => l !== lang);
-  const T = { pt: loadContent("pt"), en: loadContent("en") };
-  const base = cfg.siteUrl.replace(/\/$/, "");
-  const abs = (l, pg) => `${base}/${l}/${pg === "privacy" ? T[l].paths.privacy + "/" : ""}`;
-  return { other, T, abs };
+/* ---------- páginas ----------
+ * home, one (Paralaxe One), custom (sob medida), privacy e ramo:<chave> (só em português). */
+const BASE = cfg.siteUrl.replace(/\/$/, "");
+const TEXTOS = {};
+const texto = (l) => TEXTOS[l] || (TEXTOS[l] = loadContent(l));
+function caminho(lang, pg) {
+  const t = texto(lang);
+  if (pg === "home") return "";
+  if (pg === "privacy") return t.paths.privacy + "/";
+  if (pg.startsWith("ramo:")) return RAMOS[pg.slice(5)].slug + "/";
+  return t.paginas[pg].slug + "/";
 }
+const absoluto = (lang, pg) => `${BASE}/${lang}/${caminho(lang, pg)}`;
+// Em que página mora cada âncora (o início guarda este mapa para links antigos, como /pt/#planos).
+const MORADA = { planos: "one", instalar: "one", duvidas: "one", "ruby-ai": "one", ramos: "one", sistemas: "custom", entregamos: "custom", "como-trabalhamos": "custom" };
+const linguasDe = (pg) => (pg.startsWith("ramo:") ? ["pt"] : cfg.languages);
 
-function buildPage(lang, page) {
-  const { other, T, abs } = urls(lang, page);
-  const t = T[lang];
-  const isPriv = page === "privacy";
-  const up = isPriv ? "../../" : "../";
-  const homeHref = isPriv ? "../" : "./";
-  const anchor = (id) => (isPriv ? `../#${id}` : `#${id}`);
-  const switchHref = isPriv ? `../../${other}/${T[other].paths.privacy}/` : `../${other}/`;
-  const privacyHref = isPriv ? "./" : `${t.paths.privacy}/`;
-  const ctx = { up, homeHref, anchor, switchHref, privacyHref };
-
-  const title = isPriv ? t.meta.privacyTitle : t.meta.title;
-  const description = isPriv ? t.meta.privacyDescription : t.meta.description;
-  const canonical = abs(lang, page);
-  const alt = cfg.languages.map((l) => ({
-    lang: l === "pt" ? "pt-BR" : "en",
-    href: abs(l, page),
-    xdefault: abs(cfg.defaultLang, page),
-  }));
-  const jsonld = {
-    "@context": "https://schema.org",
-    "@graph": [
-      { "@type": "Organization", "@id": cfg.siteUrl + "/#org", name: cfg.brand.seoName, alternateName: [cfg.brand.name, "Paralaxe One"], url: cfg.siteUrl, logo: cfg.siteUrl + "/assets/" + cfg.brand.logoMark, ...(cfg.contact.whatsapp ? { contactPoint: { "@type": "ContactPoint", telephone: "+" + cfg.contact.whatsapp, contactType: "customer service", areaServed: "BR", availableLanguage: ["Portuguese", "English"] } } : {}), ...(socialEntries().length ? { sameAs: socialEntries().map((s) => s.url) } : {}) },
-      { "@type": "WebSite", name: cfg.brand.seoName, alternateName: cfg.brand.name, url: cfg.siteUrl, publisher: { "@id": cfg.siteUrl + "/#org" }, inLanguage: t.htmlLang },
-      ...(isPriv ? [] : oneJsonLd(t)),
-    ],
+function buildPage(lang, pg) {
+  const t = texto(lang);
+  const other = cfg.languages.find((l) => l !== lang);
+  const ramo = pg.startsWith("ramo:") ? pg.slice(5) : "";
+  const pagina = ramo ? "ramo" : pg;
+  const raiz = pg === "home" ? "./" : "../"; // raiz do idioma
+  const up = pg === "home" ? "../" : "../../"; // raiz do site
+  const pagHref = (p) => (p === pg ? "" : raiz + (caminho(lang, p) || ""));
+  const ir = (alvo) => {
+    if (alvo === "quem") return pagHref("home") + "#quem-somos";
+    if (alvo === "o-que-fazemos") return pagHref("custom") + "#o-que-fazemos";
+    if (MORADA[alvo]) return pagHref(MORADA[alvo]) + "#" + alvo;
+    return pagHref(alvo) || "#main";
   };
+  const temContato = pg === "home" || pg === "custom";
+  const anchor = (id) => (id === "contato" ? (temContato ? "#contato" : raiz + "#contato") : ir(id));
+  const switchHref = `${up}${other}/${linguasDe(pg).includes(other) ? caminho(other, pg) : caminho(other, "one")}`;
+  const ctx = { lang, up, raiz, pagina, ramo, homeHref: raiz, anchor, ir, switchHref, privacyHref: pg === "privacy" ? "./" : raiz + caminho(lang, "privacy"), aqui: pagina === "ramo" ? "ramos" : pagina };
 
-  const body = isPriv
-    ? `<main id="main" class="legal"><div class="wrap narrow">
+  const p = RAMOS[ramo];
+  const troca = (x) => x.replace("{para}", p.para).replace("{sub}", p.sub);
+  const [title, description] = ramo
+    ? [troca(t.ramo.metaTitle), troca(t.ramo.metaDesc)]
+    : pg === "privacy" ? [t.meta.privacyTitle, t.meta.privacyDescription]
+    : pg === "home" ? [t.meta.title, t.meta.description]
+    : [t.paginas[pg].title, t.paginas[pg].description];
+  const alt = linguasDe(pg).map((l) => ({ lang: l === "pt" ? "pt-BR" : "en", href: absoluto(l, pg), xdefault: absoluto(cfg.defaultLang, pg) }));
+  const jsonld = { "@context": "https://schema.org", "@graph": dadosEstruturados(t, lang, pg, ramo, description) };
+
+  const corpo = {
+    home: () => `<main id="main">${hero(t, ctx)}${oneVitrine(t, ctx)}${servicos(t, ctx)}${quem(t)}${contact(t)}</main>`,
+    one: () => `<main id="main">${oneVitrine(t, ctx)}${oneMiolo(t, ctx)}</main>`,
+    custom: () => `<main id="main">${sobMedidaAbre(t, ctx)}${what(t)}${projects(t)}${deliver(t)}${process(t)}${contact(t)}</main>`,
+    ramo: () => paginaRamo(t, ctx, ramo),
+    privacy: () => `<main id="main" class="legal"><div class="wrap narrow">
         <a class="back" href="../">${ICONS.arrow}<span>${esc(t.ui.backHome)}</span></a>
         <h1>${esc(t.privacy.title)}</h1>
         <p class="legal-meta">${esc(t.privacy.updated)}</p>
         ${t.privacy.draftNote ? `<p class="draft">${esc(t.privacy.draftNote)}</p>` : ""}
-        ${t.privacy.sections
-          .map((s) => `<section><h2>${esc(s.h)}</h2>${s.p.map((x) => `<p>${esc(x)}</p>`).join("")}</section>`)
-          .join("")}
-      </div></main>`
-    : `<main id="main">${hero(t, ctx)}${one(t, ctx)}${what(t)}${projects(t)}${deliver(t)}${process(t)}${contact(t)}</main>`;
+        ${t.privacy.sections.map((s) => `<section><h2>${esc(s.h)}</h2>${s.p.map((x) => `<p>${esc(x)}</p>`).join("")}</section>`).join("")}
+      </div></main>`,
+  }[pagina]();
 
-  return `${head(t, { lang, up, canonical, alt, title, description, jsonld })}
-<body class="${isPriv ? "page-legal" : "page-home"}">
+  // Links antigos (/pt/#planos) continuam funcionando: o início manda para a página nova.
+  const mudou = pg === "home" ? ` data-mudou="${esc(JSON.stringify(Object.fromEntries(Object.keys(MORADA).map((k) => [k, ir(k)]))))}"` : "";
+  const og = ramo ? `og/${ramo}.jpg` : pg === "one" ? "og/one.jpg" : "og.jpg";
+  return `${head(t, { lang, up, canonical: absoluto(lang, pg), alt, title, description, jsonld, og: fs.existsSync(path.join(ROOT, "assets", og)) ? og : "og.jpg" })}
+<body class="page-${pagina}"${mudou}>
 ${header(t, ctx)}
-${body}
+${corpo}
 ${footer(t, ctx)}
-${isPriv ? "" : waFloat(t)}
+${pg === "privacy" ? "" : waFloat(t, ctx)}
 <script src="${up}assets/main.js" defer></script>
+${cfg.analytics ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: cfg.analytics })}'></script>` : ""}
 </body>
 </html>
 `;
 }
 
-/* Dados estruturados do app (planos e dúvidas), para buscadores e assistentes de IA. */
-function oneJsonLd(t) {
+function dadosEstruturados(t, lang, pg, ramo, description) {
+  const org = { "@id": cfg.siteUrl + "/#org" };
+  const empresa = { "@type": "Organization", ...org, name: cfg.brand.seoName, alternateName: [cfg.brand.name, "Paralaxe One"], url: cfg.siteUrl, logo: cfg.siteUrl + "/assets/" + cfg.brand.logoMark, ...(cfg.contact.whatsapp ? { contactPoint: { "@type": "ContactPoint", telephone: "+" + cfg.contact.whatsapp, contactType: "customer service", areaServed: "BR", availableLanguage: ["Portuguese", "English"] } } : {}), ...(socialEntries().length ? { sameAs: socialEntries().map((s) => s.url) } : {}) };
+  const site = { "@type": "WebSite", name: cfg.brand.seoName, alternateName: cfg.brand.name, url: cfg.siteUrl, publisher: org, inLanguage: t.htmlLang };
+  const trilha = (...itens) => ({ "@type": "BreadcrumbList", itemListElement: itens.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
+  const faq = (itens) => ({ "@type": "FAQPage", inLanguage: t.htmlLang, mainEntity: itens.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
+  const inicio = [cfg.brand.name, absoluto(lang, "home")];
+  if (pg === "one") return [empresa, oneApp(t), faq(t.one.faq.items), trilha(inicio, ["Paralaxe One", absoluto(lang, "one")])];
+  if (pg === "custom") return [empresa, { "@type": "Service", name: t.sobMedida.title, description, provider: org, areaServed: "BR", url: absoluto(lang, "custom") }, trilha(inicio, [t.menu.find((m) => m.to === "custom").label, absoluto(lang, "custom")])];
+  if (ramo) {
+    const p = RAMOS[ramo];
+    return [empresa, { ...oneApp(t), description: p.sub, audience: { "@type": "BusinessAudience", name: p.para } }, faq(p.faq), trilha(inicio, ["Paralaxe One", absoluto(lang, "one")], [t.ramo.h1.replace("{para}", p.para), absoluto(lang, pg)])];
+  }
+  return [empresa, site];
+}
+
+/* O app, com os planos, para buscadores e assistentes de IA. */
+function oneApp(t) {
   const o = t.one;
-  const out = [{
+  return {
     "@type": "SoftwareApplication",
     name: "Paralaxe One",
     applicationCategory: "BusinessApplication",
@@ -821,13 +972,7 @@ function oneJsonLd(t) {
     description: o.sub,
     publisher: { "@id": cfg.siteUrl + "/#org" },
     offers: o.plans.map((p) => ({ "@type": "Offer", name: p.name, price: p.price.replace(",", "."), priceCurrency: "BRL" })),
-  }];
-  if (o.faq) out.push({
-    "@type": "FAQPage",
-    inLanguage: t.htmlLang,
-    mainEntity: o.faq.items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
-  });
-  return out;
+  };
 }
 
 /* llms.txt: resumo em texto puro para assistentes de IA (formato llmstxt.org). Sai do mesmo conteúdo do site. */
@@ -866,7 +1011,10 @@ function buildLlms() {
     "",
     "## Páginas",
     "",
-    `- [Site em português](${base}/pt/)`,
+    `- [Início](${base}/pt/)`,
+    `- [Paralaxe One](${absoluto("pt", "one")})`,
+    `- [Sistemas sob medida](${absoluto("pt", "custom")})`,
+    ...Object.keys(RAMOS).map((k) => `- [Sistema para ${RAMOS[k].para}](${absoluto("pt", "ramo:" + k)}): ${RAMOS[k].sub}`),
     `- [Site em inglês](${base}/en/)`,
     "",
   ];
@@ -951,29 +1099,16 @@ function main() {
   write("assets/favicon.svg", buildFavicon());
 
   write("index.html", buildRoot());
-  for (const lang of cfg.languages) {
-    const t = loadContent(lang);
-    write(`${lang}/index.html`, buildPage(lang, "home"));
-    write(`${lang}/${t.paths.privacy}/index.html`, buildPage(lang, "privacy"));
-  }
-
-  const base = cfg.siteUrl.replace(/\/$/, "");
-  const T = { pt: loadContent("pt"), en: loadContent("en") };
-  const entry = (pg) => {
-    const loc = (l) => `${base}/${l}/${pg === "privacy" ? T[l].paths.privacy + "/" : ""}`;
-    return cfg.languages
-      .map(
-        (l) =>
-          `  <url><loc>${loc(l)}</loc>${cfg.languages
-            .map((a) => `<xhtml:link rel="alternate" hreflang="${a === "pt" ? "pt-BR" : "en"}" href="${loc(a)}"/>`)
-            .join("")}</url>`
-      )
-      .join("\n");
-  };
-  write(
-    "sitemap.xml",
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entry("home")}\n${entry("privacy")}\n</urlset>\n`
-  );
+  const paginas = ["home", "one", "custom", "privacy", ...Object.keys(RAMOS).map((k) => "ramo:" + k)];
+  const mapa = [];
+  for (const pg of paginas)
+    for (const lang of linguasDe(pg)) {
+      write(`${lang}/${caminho(lang, pg)}index.html`, buildPage(lang, pg));
+      const alts = linguasDe(pg).map((a) => `<xhtml:link rel="alternate" hreflang="${a === "pt" ? "pt-BR" : "en"}" href="${absoluto(a, pg)}"/>`).join("");
+      mapa.push(`  <url><loc>${absoluto(lang, pg)}</loc>${alts}</url>`);
+    }
+  const base = BASE;
+  write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${mapa.join("\n")}\n</urlset>\n`);
   write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
   write("llms.txt", buildLlms());
   write(".nojekyll", "");
