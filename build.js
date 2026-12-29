@@ -122,14 +122,14 @@ function mockSalon(t, label) {
     .join("");
   const gutter = `<div class="m-hours" aria-hidden="true">${hours.map((h) => `<span>${h}</span>`).join("")}</div>`;
   const inner = `<div class="m-side"><b></b><b class="on"></b><b></b><b></b><b></b></div>
-    <div class="m-main"><div class="m-head"><strong>${esc(m.title)}</strong><span class="m-pill"></span></div><div class="m-cal">${gutter}<div class="m-week">${colsHtml}</div></div></div>`;
+    <div class="m-main"><div class="m-head"><strong>${esc(m.title)}</strong></div><div class="m-cal">${gutter}<div class="m-week">${colsHtml}</div></div></div>`;
   return frame(label, m.title, inner, "mock-salon");
 }
 
 function mockAuto(t, label) {
   const m = t.projects.mock.auto;
   const tiles = m.kpis
-    .map((k, i) => `<div class="a-tile" style="--i:${i}"><span>${esc(k)}</span><i></i></div>`)
+    .map((k, i) => `<div class="a-tile" style="--i:${i}"><span>${esc(k)}</span><b>${[6, 1, 3][i]}</b></div>`)
     .join("");
   const plates = ["ABC-1D23", "FGH-4I56", "JKL-7M89"];
   const counts = [3, 1, 2, 3, 9];
@@ -141,7 +141,7 @@ function mockAuto(t, label) {
     .join("");
   const ready = plates.map((p, i) => `<span class="a-plate" style="--i:${i + 8}">${p}</span>`).join("");
   const inner = `<div class="m-side"><b></b><b></b><b class="on"></b><b></b><b></b></div>
-    <div class="m-main"><div class="m-head"><strong>${esc(m.title)}</strong><span class="m-pill"></span></div>
+    <div class="m-main"><div class="m-head"><strong>${esc(m.title)}</strong></div>
     <div class="a-tiles">${tiles}</div>
     <div class="a-grid"><div class="a-stages">${rows}</div><div class="a-ready">${ready}</div></div></div>`;
   return frame(label, m.title, inner, "mock-auto");
@@ -152,7 +152,7 @@ function mockPharmacy(t, label) {
   const lots = ["L-0412", "L-0415", "L-0420"];
   const widths = [86, 22, 64];
   const tiles = m.kpis
-    .map((k, i) => `<div class="a-tile" style="--i:${i}"><span>${esc(k)}</span><i></i></div>`)
+    .map((k, i) => `<div class="a-tile" style="--i:${i}"><span>${esc(k)}</span><b>${[148, 2, 1][i]}</b></div>`)
     .join("");
   const rows = m.rows
     .slice(0, 3)
@@ -163,7 +163,7 @@ function mockPharmacy(t, label) {
     .join("");
   const head = m.head.map((h) => `<span>${esc(h)}</span>`).join("");
   const inner = `<div class="m-side"><b></b><b></b><b></b><b class="on"></b><b></b></div>
-    <div class="m-main"><div class="m-head"><strong>${esc(m.title)}</strong><span class="m-pill"></span></div>
+    <div class="m-main"><div class="m-head"><strong>${esc(m.title)}</strong></div>
     <div class="a-tiles t3">${tiles}</div>
     <div class="p-table"><div class="p-row p-th">${head}</div>${rows}</div></div>`;
   return frame(label, m.title, inner, "mock-pharmacy");
@@ -182,12 +182,12 @@ function mockCrm(t, label) {
     .map(
       (name, ci) =>
         `<div class="k-col"><div class="k-head"><span class="k-dot d${ci}"></span>${esc(name)}</div>${layout[ci]
-          .map(([av, w]) => `<div class="k-card c${ci}" style="--i:${n++}"><span class="k-lines"><i style="width:${w}%"></i><i></i></span><span class="k-foot"><em class="k-pill"></em><span class="f-av a${av % 3}"></span></span></div>`)
+          .map(([av]) => `<div class="k-card c${ci}" style="--i:${n++}"><b class="k-nome">${esc(m.cards[av][0])}</b><span class="k-foot"><em>${esc(m.cards[av][1])}</em><span class="f-av a${av % 3}"></span></span></div>`)
           .join("")}</div>`
     )
     .join("");
   const inner = `<div class="m-side"><b></b><b class="on"></b><b></b><b></b><b></b></div>
-    <div class="m-main"><div class="m-head"><strong>${esc(m.title)}</strong><span class="m-pill"></span></div><div class="k-board">${cols}</div></div>`;
+    <div class="m-main"><div class="m-head"><strong>${esc(m.title)}</strong></div><div class="k-board">${cols}</div></div>`;
   return frame(label, m.title, inner, "mock-crm");
 }
 
@@ -278,11 +278,6 @@ function oneLinks(o, niche, plan) {
 }
 
 function oneScreen(o, n) {
-  const stats = n.stats.map(([k, v], i) => `<div class="os-stat"><span data-one="stat${i}k">${esc(k)}</span><b data-one="stat${i}v">${esc(v)}</b></div>`).join("");
-  const rows = n.list
-    .map(([a, b, c], i) => `<li><span class="os-time" data-one="row${i}a">${esc(a)}</span><span class="os-who"><b data-one="row${i}b">${esc(b)}</b><small data-one="row${i}c">${esc(c)}</small></span></li>`)
-    .join("");
-  const bars = [42, 64, 50, 78, 58, 90, 72].map((v, i) => `<i style="--h:${v}%;--i:${i}"></i>`).join("");
   return `<div class="dev-laptop">
       <div class="os-screen os-screen-real">
         <img data-one-tela src="ASSETS/one-telas/${esc(n.key)}.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">
@@ -291,12 +286,7 @@ function oneScreen(o, n) {
     </div>
     <div class="dev-phone">
       <div class="op-notch"></div>
-      <div class="op-screen">
-        <div class="op-top"><strong>${esc(o.today)}</strong><img src="ASSETS/one-mark.svg" alt="" width="20" height="20"></div>
-        <div class="op-hero"><span data-one="stat0k">${esc(n.stats[0][0])}</span><b data-one="stat0v">${esc(n.stats[0][1])}</b></div>
-        <ul class="op-list">${n.list.map(([a, b, c], i) => `<li><span data-one="row${i}a">${esc(a)}</span><b data-one="row${i}b">${esc(b)}</b><small data-one="row${i}c">${esc(c)}</small></li>`).join("")}</ul>
-        <div class="op-nav"><i class="on"></i><i></i><i></i><i></i></div>
-      </div>
+      <img class="op-real" data-one-cel src="ASSETS/one-telas/celular/${esc(n.key)}.webp" alt="" width="520" height="1067" loading="lazy" decoding="async">
     </div>`;
 }
 
@@ -485,7 +475,7 @@ function oneFaq(o) {
   const f = o.faq;
   if (!f) return "";
   return `<div class="one-faq" id="duvidas">
-    <div class="wrap narrow">
+    <div class="wrap faq-grid">
       ${sectionHead(f.kicker, f.title)}
       <div class="faq" data-reveal>${f.items
         .map(([q, a]) => `<details><summary><span>${esc(q)}</span><i aria-hidden="true"></i></summary><p>${esc(a)}</p></details>`)
@@ -532,7 +522,7 @@ function what(t) {
   return `<section class="sec" id="${w.id}" aria-labelledby="h-what">
   <div class="wrap">
     ${sectionHead(w.eyebrow, w.title, w.intro).replace("<h2>", '<h2 id="h-what">')}
-    <div class="grid-3">${cards}</div>
+    <div class="grid-3 grid-servicos">${cards}</div>
     <div class="niches" data-reveal>
       <div class="niches-head"><h3>${esc(w.nichesTitle)}</h3><p>${esc(w.nichesNote)}</p></div>
       <div class="marquee" aria-label="${esc(w.nichesTitle)}">
@@ -691,14 +681,16 @@ function contact(t) {
   return `<section class="sec sec-contact" id="${c.id}" aria-labelledby="h-contact">
   <div class="wrap">
     <div class="contact" data-reveal>
-      <p class="eyebrow">${esc(c.eyebrow)}</p>
-      <h2 id="h-contact">${esc(c.title)}</h2>
-      <p class="lead">${esc(c.text)}</p>
+      <div class="contact-copy">
+        <p class="eyebrow">${esc(c.eyebrow)}</p>
+        <h2 id="h-contact">${esc(c.title)}</h2>
+        <p class="lead">${esc(c.text)}</p>
+        <p class="contact-note">${esc(c.note)}</p>
+      </div>
       ${c.form ? contactForm(c, wa, mail) : `<div class="contact-actions">
         <a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">${ICONS.wa}<span>${esc(c.whatsapp)}</span></a>
         ${cfg.contact.email ? `<a class="btn btn-ghost" href="${mail}">${ICONS.mail}<span>${esc(c.email)}</span></a>` : ""}
       </div>`}
-      <p class="contact-note">${esc(c.note)}</p>
     </div>
   </div>
 </section>`;

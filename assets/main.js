@@ -387,16 +387,14 @@
       }
       var tryBtn = oneSec.querySelector('[data-one="try"]');
       if (tryBtn) tryBtn.href = n.href;
-      var tela = oneSec.querySelector("[data-one-tela]");
-      if (tela) {
+      oneSec.querySelectorAll("[data-one-tela],[data-one-cel]").forEach(function (tela) {
         var nova = tela.getAttribute("src").replace(/[^/]+\.webp$/, n.key + ".webp");
-        if (nova !== tela.getAttribute("src")) {
-          tela.classList.add("trocando");
-          var img = new Image();
-          img.onload = img.onerror = function () { tela.src = nova; requestAnimationFrame(function () { tela.classList.remove("trocando"); }); };
-          img.src = nova;
-        }
-      }
+        if (nova === tela.getAttribute("src")) return;
+        tela.classList.add("trocando");
+        var img = new Image();
+        img.onload = img.onerror = function () { tela.src = nova; requestAnimationFrame(function () { tela.classList.remove("trocando"); }); };
+        img.src = nova;
+      });
       animarTela();
     };
     var select = function (tab, focus, rolar) {
@@ -528,6 +526,7 @@
 (function () {
   var caixa = document.querySelector(".inst");
   if (!caixa) return;
+  var secao = caixa.closest(".one-install") || caixa; // no computador a .inst não gera caixa própria (display: contents)
   var reduzir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var abas = Array.prototype.slice.call(caixa.querySelectorAll("[role=tab]"));
   var visivel = false;
@@ -540,7 +539,7 @@
   function porCapas() { capas.forEach(function (v) { if (!v.poster) v.poster = v.getAttribute("data-poster"); }); }
   if ("IntersectionObserver" in window) {
     var ioCapa = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { porCapas(); ioCapa.disconnect(); } }, { rootMargin: "900px 0px" });
-    ioCapa.observe(caixa);
+    ioCapa.observe(secao);
   } else porCapas();
 
   function videoAtivo() {
@@ -577,7 +576,7 @@
   var primeira = abas.filter(function (a) { return a.getAttribute("data-so") === inicial; })[0];
   if (primeira && primeira !== abas[0]) escolher(primeira, false);
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; tocar(); }, { threshold: 0.35 }).observe(caixa);
+    new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; tocar(); }, { threshold: 0.35 }).observe(secao);
   } else { visivel = true; tocar(); }
 })();
 
