@@ -41,7 +41,8 @@ module.exports = {
     one: { titulo: "Quero o app pronto", texto: "Paralaxe One: escolha o seu ramo e comece hoje.", nota: "A partir de R$ 149,90/mês, com 7 dias grátis" },
     custom: { titulo: "Quero algo sob medida", texto: "Sistema, site ou aplicativo feito para a sua empresa.", nota: "Orçamento depois de uma conversa" },
   },
-  oneResumo: { conhecer: "Ver por dentro:", tudo: "Ver tudo do Paralaxe One", mais: "Ver planos e recursos" },
+  oneResumo: { conhecer: "Ver por dentro:", tudo: "Ver tudo do Paralaxe One", mais: "Ver planos e recursos", pronto: "Prefere pronto? Veja no Paralaxe One" },
+  naoAchou: { title: "Esta página não existe", text: "O endereço pode ter mudado ou estar escrito errado.", inicio: "Ir para o início", one: "Conhecer o Paralaxe One" },
   servicos: {
     title: "Quando o pronto não serve, a gente constrói.",
     text: "Alguns negócios têm um jeito próprio de trabalhar. Para eles, desenhamos o sistema do zero, com as telas e os passos que a sua equipe já conhece.",
@@ -68,7 +69,7 @@ module.exports = {
     sub: "Sistemas de gestão, sites, aplicativos e agentes de IA feitos do zero para a sua empresa. Mais completos que um programa genérico, sem o preço de uma grande agência.",
     ver: "Ver exemplos",
   },
-  ramosGrade: { title: "Escolha o seu ramo e veja por dentro.", text: "Cada ramo tem telas, catálogo e mensagens próprias. Abra a página do seu e veja como fica o dia a dia." },
+  ramosGrade: { title: "Cada ramo por dentro.", text: "Telas, catálogo e mensagens mudam de um para o outro. Abra o seu e veja como fica o dia a dia." },
   ramo: {
     h1: "Sistema para {para}",
     metaTitle: "Sistema para {para} | Paralaxe One",

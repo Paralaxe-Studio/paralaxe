@@ -255,8 +255,8 @@ function header(t, ctx) {
       ${cta}
     </nav>
     <div class="bar-end">
-      <a class="btn btn-sm bar-try" href="${esc(testar)}" aria-label="${esc(t.one.navTryLabel)}"${ctx.pagina === "home" ? ' tabindex="-1"' : ""}>${esc(t.one.navTry)}</a>
-      <a class="lang" href="${ctx.switchHref}" hreflang="${t.lang === "pt" ? "en" : "pt"}" lang="${t.lang === "pt" ? "en" : "pt"}" data-lang-switch="${t.lang === "pt" ? "en" : "pt"}" aria-label="${esc(t.ui.switchLabel)}">${ICONS.globe}<span>${esc(t.ui.switchCode)}</span></a>
+      <a class="btn btn-sm bar-try" href="${esc(testar)}" aria-label="${esc(t.one.navTry)}: Paralaxe One"${ctx.pagina === "home" ? ' tabindex="-1"' : ""}>${esc(t.one.navTry)}</a>
+      <a class="lang" href="${ctx.switchHref}" hreflang="${t.lang === "pt" ? "en" : "pt"}" lang="${t.lang === "pt" ? "en" : "pt"}" data-lang-switch="${t.lang === "pt" ? "en" : "pt"}" aria-label="${esc(t.ui.switchCode)}: ${esc(t.ui.switchLabel)}">${ICONS.globe}<span>${esc(t.ui.switchCode)}</span></a>
       <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="${esc(t.ui.menu)}" data-open="${esc(t.ui.menu)}" data-close="${esc(t.ui.menuClose)}"><span></span><span></span></button>
     </div>
   </div>
@@ -322,7 +322,7 @@ function oneVitrine(t, ctx) {
       <div class="one-stage" id="one-stage" role="tabpanel" aria-labelledby="one-tab-${n0.key}">
         <div class="one-devices" aria-hidden="true">${oneScreen(o, n0).replace(/ASSETS\//g, ctx.up + "assets/")}</div>
         <div class="one-ready" aria-live="polite">
-          <h3>${esc(o.readyTitle)} <span data-one="name">${esc(n0.name)}</span></h3>
+          <${abre ? "h2" : "h3"} class="one-ready-t">${esc(o.readyTitle)} <span data-one="name">${esc(n0.name)}</span></${abre ? "h2" : "h3"}>
           <ul data-one="ready">${n0.ready.map((x) => `<li>${ICONS.check}<span>${esc(x)}</span></li>`).join("")}</ul>
           <div class="one-actions">
             <a class="btn btn-dark" data-one="try" href="${esc(data[0].href)}" target="_blank" rel="noopener"><span>${esc(o.ctaTry)}</span>${ICONS.arrow}</a>
@@ -638,22 +638,16 @@ function what(t) {
         : `<article class="card glow" data-reveal style="--d:${i * 90}ms">${inner}</article>`;
     })
     .join("");
-  const items = w.niches.map((n) => `<li>${esc(n)}</li>`).join("");
   return `<section class="sec" id="${w.id}" aria-labelledby="h-what">
   <div class="wrap">
     ${sectionHead(w.eyebrow, w.title, w.intro).replace("<h2>", '<h2 id="h-what">')}
     <div class="grid-3 grid-servicos">${cards}</div>
-    <div class="niches" data-reveal>
-      <div class="niches-head"><h3>${esc(w.nichesTitle)}</h3><p>${esc(w.nichesNote)}</p></div>
-      <div class="marquee" aria-label="${esc(w.nichesTitle)}">
-        <ul class="marquee-track">${items}</ul>
-      </div>
-    </div>
   </div>
 </section>`;
 }
 
-function projects(t) {
+const PRONTO = { salon: "salao", auto: "oficina", pharmacy: "manipulacao" };
+function projects(t, ctx) {
   const p = t.projects;
   const cards = p.items
     .map((it, i) => {
@@ -669,6 +663,7 @@ function projects(t) {
           ${it.gains ? `<div class="gains"><p class="gains-title">${esc(p.gainsTitle)}</p><ul>${it.gains.map((g) => `<li>${ICONS.check}<span>${esc(g)}</span></li>`).join("")}</ul></div>` : ""}
           <p class="mod-title">${esc(p.modulesTitle)}</p>
           <ul class="mods">${it.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+          ${PRONTO[it.key] && ramoHref(ctx, PRONTO[it.key]) ? `<a class="link-seta" href="${ramoHref(ctx, PRONTO[it.key])}">${esc(t.oneResumo.pronto)} ${ICONS.arrow}</a>` : ""}
         </div>
       </article>`;
     })
@@ -698,7 +693,7 @@ function deliver(t) {
   return `<section class="sec" id="${d.id}" aria-labelledby="h-del">
   <div class="wrap">
     ${sectionHead(d.eyebrow, d.title).replace("<h2>", '<h2 id="h-del">')}
-    <div class="grid-3 grid-swipe" tabindex="0" role="region" aria-labelledby="h-del">${items}</div>
+    <div class="grid-3 grid-swipe" tabindex="0" role="group" aria-label="${esc(d.eyebrow)}">${items}</div>
     <div class="model" data-reveal>
       <div class="model-copy"><h3>${esc(d.model.title)}</h3><p>${esc(d.model.text)}</p></div>
       <div class="position" role="group" aria-label="${esc(d.model.title)}">
@@ -751,7 +746,7 @@ function waFloat(t, ctx) {
   const c = t.contact;
   const msg = ctx.ramo ? t.ramo.waMsg.replace("{para}", RAMOS[ctx.ramo].para) : c.waMessage;
   const wa = `https://wa.me/${cfg.contact.whatsapp}?text=${encodeURIComponent(msg)}`;
-  return `<a class="wa-float" href="${wa}" target="_blank" rel="noopener" aria-label="${esc(c.whatsapp)}" title="${esc(c.whatsapp)}">${ICONS.wa}</a>`;
+  return `<aside aria-label="WhatsApp"><a class="wa-float" href="${wa}" target="_blank" rel="noopener" aria-label="${esc(c.whatsapp)}" title="${esc(c.whatsapp)}">${ICONS.wa}</a></aside>`;
 }
 
 /* Formulário sem servidor: monta a mensagem e abre o WhatsApp ou o e-mail (assets/main.js). */
@@ -917,7 +912,7 @@ function buildPage(lang, pg) {
   const corpo = {
     home: () => `<main id="main">${hero(t, ctx)}${oneVitrine(t, ctx)}${servicos(t, ctx)}${quem(t)}${contact(t)}</main>`,
     one: () => `<main id="main">${oneVitrine(t, ctx)}${oneMiolo(t, ctx)}</main>`,
-    custom: () => `<main id="main">${sobMedidaAbre(t, ctx)}${what(t)}${projects(t)}${deliver(t)}${process(t)}${contact(t)}</main>`,
+    custom: () => `<main id="main">${sobMedidaAbre(t, ctx)}${what(t)}${projects(t, ctx)}${deliver(t)}${process(t)}${contact(t)}</main>`,
     ramo: () => paginaRamo(t, ctx, ramo),
     privacy: () => `<main id="main" class="legal"><div class="wrap narrow">
         <a class="back" href="../">${ICONS.arrow}<span>${esc(t.ui.backHome)}</span></a>
@@ -1060,6 +1055,21 @@ ${alts}
 `;
 }
 
+/* Endereço que não existe (o GitHub Pages serve este arquivo em qualquer pasta: por isso os caminhos começam com /). */
+function build404() {
+  const t = texto("pt");
+  const v = t.naoAchou;
+  const ctx = { lang: "pt", up: "/", og: "og.jpg" };
+  return `${head(t, { ...ctx, canonical: BASE + "/404.html", alt: [{ lang: "pt-BR", href: BASE + "/pt/", xdefault: BASE + "/pt/" }], title: v.title + " | " + cfg.brand.seoName, description: v.text, jsonld: { "@context": "https://schema.org", "@type": "WebPage", name: v.title } }).replace('<meta name="theme-color"', '<meta name="robots" content="noindex">\n<meta name="theme-color"')}
+<body class="page-404"><main id="main" class="nao-achou"><div class="wrap">
+  <a class="logo" href="/pt/" aria-label="${esc(cfg.brand.name)}">${logo(t).replace(/ASSETS\//g, "/assets/")}</a>
+  <h1>${esc(v.title)}</h1><p class="hero-sub">${esc(v.text)}</p>
+  <div class="hero-actions"><a class="btn" href="/pt/">${esc(v.inicio)}</a><a class="btn btn-ghost" href="/pt/paralaxe-one/">${esc(v.one)}</a></div>
+  <p class="en" lang="en"><a href="/en/">Go to the English site</a></p>
+</div></main></body></html>
+`;
+}
+
 function buildFavicon() {
   const ch = esc(cfg.brand.name.trim().charAt(0).toUpperCase());
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${cfg.colors.bg}"/><rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="${cfg.colors.accent}" stroke-opacity=".5" stroke-width="3"/><text x="32" y="45" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="38" fill="${cfg.colors.accentStrong}">${ch}</text></svg>`;
@@ -1109,6 +1119,7 @@ function main() {
     }
   const base = BASE;
   write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${mapa.join("\n")}\n</urlset>\n`);
+  write("404.html", build404());
   write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
   write("llms.txt", buildLlms());
   write(".nojekyll", "");
