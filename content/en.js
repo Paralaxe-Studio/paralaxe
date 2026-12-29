@@ -148,9 +148,9 @@ module.exports = {
     ],
     mock: {
       salon: {
-        pros: ["Stylist A", "Stylist B", "Stylist C"],
+        pros: ["Ana", "Bia", "Carla"],
         title: "Schedule",
-        clients: ["Client A", "Client B", "Client C", "Client D", "Client E", "Client F"],
+        clients: ["Julia R.", "Paula L.", "Renata D.", "Livia P.", "Sofia M.", "Caio R."],
         services: ["Haircut", "Coloring", "Blow-dry", "Manicure", "Treatment", "Beard"],
       },
       auto: {
@@ -162,11 +162,12 @@ module.exports = {
         title: "Inventory and batches",
         kpis: ["Orders this month", "Batches expiring", "Low stock"],
         head: ["Item", "Batch", "Stock", "Status"],
-        rows: ["Ingredient 01", "Ingredient 02", "Ingredient 03", "Ingredient 04"],
+        rows: ["Vitamin C", "Collagen", "Magnesium", "Zinc"],
         status: ["OK", "Low", "OK", "OK"],
       },
       crm: {
         title: "Opportunity pipeline",
+        cards: [["Aurora Store", "R$ 4,800"], ["Leveza Clinic", "R$ 7,200"], ["Happy Pet", "R$ 3,100"], ["Bella Studio", "R$ 5,400"], ["Shine Car", "R$ 6,900"], ["Compass School", "R$ 9,500"]],
         stages: ["New lead", "In conversation", "Proposal sent", "Negotiation"],
       },
     },

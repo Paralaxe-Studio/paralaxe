@@ -998,3 +998,81 @@ html:not(.js-anim) .carro{display:none}
 .ruby-card li u,.ruby-card li em,.ruby-card li i{transition:opacity .25s ease,transform .3s ease,background-color .3s ease}
 .ruby-card li.virando u{opacity:0;transform:scale(.9)}
 @media (prefers-reduced-motion:reduce){.ruby-gem,.ruby-gem *{animation:none!important;transition:none!important}.ruby-gem .rg-f{opacity:.35}}
+
+/* ===== Acabamento empresarial: largura, ritmo e telas reais ===== */
+/* Telas grandes: o conteúdo ocupa o monitor em vez de deixar as laterais vazias */
+@media (min-width:1536px){
+  .wrap{width:min(1440px,100% - 160px)}
+  .hero-copy{max-width:760px}
+  .hero h1{font-size:4.3rem}
+  .hero-sub{font-size:1.25rem}
+  .sec h2{font-size:3.1rem}
+}
+/* O cabeçalho fica preto também por cima da faixa amarela (antes esverdeava) */
+.site-header.scrolled{background:rgba(var(--bg-rgb),.94)}
+/* Botão amarelo limpo, igual ao do app: sem o escurecido na ponta */
+.btn:not(.btn-ghost):not(.btn-wa):not(.btn-dark),.pill input:checked+span{background:linear-gradient(180deg,var(--accent-strong),var(--accent) 60%)}
+.btn:not(.btn-ghost):not(.btn-wa):not(.btn-dark){box-shadow:0 10px 28px -14px var(--glow),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-dark{background:var(--ink)}
+/* Títulos das partes do Paralaxe One no mesmo tamanho dos demais */
+.one-plans .sec-head h2,.one-install .sec-head h2,.one-faq .sec-head h2{font-size:clamp(1.7rem,4.6vw,2.7rem);max-width:22ch}
+.ruby-demo .one-note{color:var(--muted)}
+.plan-compare{max-width:none}
+/* O que fazemos: cinco cartões sem buraco (2 grandes + 3) */
+@media (min-width:980px){
+  .grid-servicos{grid-template-columns:repeat(6,1fr)}
+  .grid-servicos>.card{grid-column:span 2}
+  .grid-servicos>.card:nth-child(-n+2){grid-column:span 3}
+}
+/* Dúvidas: título fixo de um lado, perguntas do outro */
+@media (min-width:980px){
+  .faq-grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:72px;align-items:start}
+  .faq-grid .sec-head{position:sticky;top:112px;margin:0}
+  .one-faq{padding:48px 0 110px}
+}
+/* Instalar: título, abas e passos juntos; o vídeo ao lado */
+@media (min-width:980px){
+  .one-install{padding:64px 0 72px}
+  .one-install .wrap{display:grid;grid-template-columns:1fr 420px;grid-template-areas:"tit vid" "aba vid" "txt vid";grid-template-rows:auto auto 1fr;column-gap:96px;align-items:start}
+  .one-install .sec-head{grid-area:tit;margin-bottom:30px;align-self:end}
+  .one-install .inst,.one-install .inst-painel:not([hidden]){display:contents}
+  .one-install .inst-tabs{grid-area:aba;justify-self:start;margin-bottom:34px}
+  .one-install .inst-video{grid-area:vid;align-self:center}
+  .one-install .inst-texto{grid-area:txt}
+}
+/* Contato: a conversa à esquerda, o formulário à direita */
+.contact-copy{display:grid;justify-items:center;gap:18px}
+@media (min-width:980px){
+  .contact{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:72px;align-items:center;justify-items:stretch;text-align:left;padding:72px;background:radial-gradient(760px 520px at 0% 0%,rgba(var(--accent-rgb),.16),transparent 65%),var(--surface)}
+  .contact-copy{justify-items:start}
+  .contact h2{font-size:clamp(2.2rem,3.6vw,3.4rem)}
+  .contact .cform{max-width:none;margin:0}
+}
+/* Sistemas: respiro entre o texto e o ganho estimado, telas com número de verdade */
+.proj-copy>.gains{margin:20px 0 0}
+.a-tile b{font:700 1.15rem/1 var(--f-display);color:var(--text);font-variant-numeric:tabular-nums}
+.a-tile:first-child b{color:var(--ma)}
+.k-nome{font:600 .66rem/1.25 var(--f-body);color:var(--text)}
+.k-foot em{font-style:normal;font-size:.6rem;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (min-width:1536px){
+  .proj{gap:88px}
+  .proj-list{gap:84px}
+  .mock{zoom:1.16}
+  .ruby-card{width:min(100%,460px)}
+}
+/* Celular do Paralaxe One: tela real do app */
+.dev-phone{overflow:hidden}
+.op-notch{display:none}
+.op-real{display:block;width:100%;height:auto;border-radius:20px;transition:opacity .25s ease}
+.op-real.trocando{opacity:0}
+@media (min-width:980px){.dev-phone{width:190px}}
+@media (min-width:1536px){.one-stage{grid-template-columns:1.7fr 1fr;gap:80px}.dev-phone{width:220px;right:0}.dev-laptop{margin-right:130px}}
+@media (prefers-reduced-motion:reduce){.op-real{transition:none}}
+/* Botão do topo continua legível quando a seção de contato está ativa */
+.nav a.nav-cta.active{color:var(--on-accent);background:linear-gradient(180deg,var(--accent-strong),var(--accent) 60%)}
+.k-foot em{white-space:nowrap}
+@media (max-width:520px){.k-foot .f-av{display:none}}
+@media (min-width:1536px){.dev-laptop{margin-right:170px}}
+/* O aviso do topo fica sempre na própria linha; títulos sem palavra solta no fim */
+.hero-copy .announce{display:flex;width:fit-content}
+.sec h2,.one-plans h2,.one-install h2,.one-faq h2,.ruby-copy h2,.contact h2,.foot-cta h2{text-wrap:balance}

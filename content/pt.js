@@ -148,9 +148,9 @@ module.exports = {
     ],
     mock: {
       salon: {
-        pros: ["Profissional A", "Profissional B", "Profissional C"],
+        pros: ["Ana", "Bia", "Carla"],
         title: "Agenda",
-        clients: ["Cliente A", "Cliente B", "Cliente C", "Cliente D", "Cliente E", "Cliente F"],
+        clients: ["Júlia Ramos", "Paula Lima", "Renata Dias", "Lívia Prado", "Sofia Melo", "Caio Reis"],
         services: ["Corte", "Coloração", "Escova", "Manicure", "Hidratação", "Barba"],
       },
       auto: {
@@ -162,11 +162,12 @@ module.exports = {
         title: "Estoque e lotes",
         kpis: ["Pedidos no mês", "Lotes vencendo", "Estoque baixo"],
         head: ["Item", "Lote", "Saldo", "Status"],
-        rows: ["Insumo 01", "Insumo 02", "Insumo 03", "Insumo 04"],
+        rows: ["Vitamina C", "Colágeno", "Magnésio", "Zinco"],
         status: ["Ok", "Baixo", "Ok", "Ok"],
       },
       crm: {
         title: "Funil de oportunidades",
+        cards: [["Loja Aurora", "R$ 4.800"], ["Clínica Leveza", "R$ 7.200"], ["Pet Feliz", "R$ 3.100"], ["Studio Bella", "R$ 5.400"], ["Brilho Car", "R$ 6.900"], ["Escola Compasso", "R$ 9.500"]],
         stages: ["Novo lead", "Em conversa", "Proposta enviada", "Negociação"],
       },
     },
