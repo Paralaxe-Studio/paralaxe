@@ -466,49 +466,15 @@ function paginaRamo(t, ctx, key) {
 }
 
 
-/* ---------- Ruby AI: a agente do app (mesma gema do app, desenhada aqui) ---------- */
-function rubyGem() {
-  const G = [22, 40, 58, 79, 100, 121, 142, 160, 178].map((x) => [x, 78]);
-  const M = [62, 81, 100, 119, 138].map((x) => [x, 40]);
-  const CU = [100, 172];
-  const MX = G.map(([x]) => [100 + (x - 100) * 0.42, 126]);
-  const coroa = [];
-  let i = 0, j = 0;
-  while (i < G.length - 1 || j < M.length - 1) {
-    const pg = i < G.length - 1 ? G[i + 1][0] : Infinity, pm = j < M.length - 1 ? M[j + 1][0] : Infinity;
-    if (pg <= pm + 8 && i < G.length - 1) { coroa.push([G[i], M[j], G[i + 1]]); i++; } else { coroa.push([G[i], M[j], M[j + 1]]); j++; }
-  }
-  const pav = [];
-  for (let k = 0; k < G.length - 1; k++) pav.push([G[k], G[k + 1], MX[k + 1]], [G[k], MX[k + 1], MX[k]], [MX[k], MX[k + 1], CU]);
-  const luz = (pts, idx, baixo, ang) => {
-    const cx = pts.reduce((a, p) => a + p[0], 0) / 3, cy = pts.reduce((a, p) => a + p[1], 0) / 3;
-    const k = Math.cos(ang - Math.atan2(cy - 95, cx - 100));
-    const l = Math.min(86, Math.max(10, (baixo ? 30 : 48) + 20 * k + 9 * Math.cos(ang * 1.7 + idx * 1.3)));
-    return `hsl(${(338 + (baixo ? -5 : 5) + k * 7).toFixed(1)} 88% ${l.toFixed(1)}%)`;
-  };
-  const f = [...coroa.map((p) => [p, false]), ...pav.map((p) => [p, true])];
-  const pts = (p) => p.map((q) => q.join(",")).join(" ");
-  const base = f.map(([p, b], k) => `<polygon points="${pts(p)}" fill="${luz(p, k, b, -2.2)}"/>`).join("");
-  const brilho = f.map(([p, b], k) => `<polygon class="rg-f" points="${pts(p)}" fill="${luz(p, k, b, 0.9)}" style="animation-delay:${(((k * 7) % 23) * 0.18).toFixed(2)}s"/>`).join("");
-  const C = "62,40 138,40 178,78 100,172 22,78";
-  const E = "M0,-7 C1,-1 1,-1 7,0 C1,1 1,1 0,7 C-1,1 -1,1 -7,0 C-1,-1 -1,-1 0,-7Z";
-  return `<svg class="ruby-gem" viewBox="0 0 200 200" aria-hidden="true">
-    <defs><clipPath id="rg-c"><polygon points="${C}"/></clipPath>
-      <radialGradient id="rg-a"><stop offset="0" stop-color="#ff2d6f" stop-opacity=".55"/><stop offset="1" stop-color="#ff2d6f" stop-opacity="0"/></radialGradient>
-      <radialGradient id="rg-m"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".38" stop-color="#ff5c93" stop-opacity=".7"/><stop offset="1" stop-color="#ff5c93" stop-opacity="0"/></radialGradient>
-      <linearGradient id="rg-r" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-      <filter id="rg-l" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-    <circle class="rg-aura" cx="100" cy="102" r="92" fill="url(#rg-a)"/>
-    <g stroke="rgba(255,220,235,.32)" stroke-width=".6" stroke-linejoin="round">${base}</g><g stroke="none">${brilho}</g>
-    <g clip-path="url(#rg-c)"><circle class="rg-m" cx="100" cy="100" r="48" fill="url(#rg-m)"/><rect class="rg-r" x="-70" y="20" width="56" height="170" fill="url(#rg-r)"/></g>
-    <polygon points="${C}" fill="none" stroke="rgba(255,235,242,.85)" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M66 44 H134" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
-    <g filter="url(#rg-l)"><g class="rg-mira"><g class="rg-olhar">
-      <g class="rg-olhos" fill="#fff"><rect x="76" y="88" width="13" height="22" rx="6.5"/><rect x="111" y="88" width="13" height="22" rx="6.5"/></g>
-      <g class="rg-feliz" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M75 103 Q82 92 89 103"/><path d="M111 103 Q118 92 125 103"/></g>
-    </g></g></g>
-    ${[[30, 42], [172, 56], [166, 150], [34, 140], [100, 14], [188, 108], [12, 96]].map(([x, y], k) => `<g transform="translate(${x} ${y})"><path class="rg-s${k > 1 ? " rg-s-extra" : ""}" d="${E}" fill="#fed301" style="animation-delay:${k * 0.6}s"/></g>`).join("")}
-  </svg>`;
+/* ---------- Ruby AI: a agente do app (o mesmo anel de oito facetas do app: SimboloRuby.tsx) ---------- */
+const RUBY_FACETAS = [
+  ["33,9 67,9 58,30 42,30", "#ff5c7c"], ["67,9 91,33 70,42 58,30", "#e0204f"],
+  ["91,33 91,67 70,58 70,42", "#b30f3f"], ["91,67 67,91 58,70 70,58", "#8a0a33"],
+  ["67,91 33,91 42,70 58,70", "#9c0c38"], ["33,91 9,67 30,58 42,70", "#b30f3f"],
+  ["9,67 9,33 30,42 30,58", "#d81b4c"], ["9,33 33,9 42,30 30,42", "#ff7d95"],
+];
+function rubyMark(cls) {
+  return `<svg class="${cls}" viewBox="6 6 88 88" aria-hidden="true">${RUBY_FACETAS.map(([p, c], i) => `<polygon points="${p}" fill="${c}" stroke="${c}" stroke-width=".6" stroke-linejoin="round" style="--f:${i}"/>`).join("")}</svg>`;
 }
 
 function oneRuby(o) {
@@ -524,7 +490,7 @@ function oneRuby(o) {
         <p class="ruby-plan">${esc(r.plan)}</p>
       </div>
       <div class="ruby-demo" data-reveal style="--d:120ms" aria-hidden="true">
-        ${rubyGem()}
+        ${rubyMark("ruby-mark")}
         <div class="ruby-card">
           <p class="rc-k">${esc(r.demo.month)}</p>
           <div class="rc-top">

@@ -613,44 +613,16 @@
     });
   });
 
-  /* --- Ruby AI: olhar vivo e a demonstração encenada --- */
+  /* --- Ruby AI: a luz corre pelas facetas enquanto a nota sobe; depois ela fica quieta --- */
   (function () {
     var doc = document;
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var gema = doc.querySelector(".ruby-gem");
+    var marca = doc.querySelector(".ruby-mark");
     var demo = doc.querySelector(".ruby-demo");
-    if (!gema || !demo) return;
-    var mira = gema.querySelector(".rg-mira");
+    if (!marca || !demo || reduce) return;
     var anel = demo.querySelector(".rc-ring");
-    var humorTimer;
-    function humor(h, ms) {
-      clearTimeout(humorTimer);
-      if (h) gema.setAttribute("data-humor", h); else gema.removeAttribute("data-humor");
-      if (h && ms) humorTimer = setTimeout(function () { humor(null); }, ms);
-    }
-    function olhar(x, y) { if (mira) mira.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)"; }
-    if (reduce) return;
 
-    // Olhar: segue o mouse no computador; no celular, olha em volta de vez em quando.
-    var fino = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
-    var visivel = false;
-    if (fino) {
-      window.addEventListener("pointermove", function (e) {
-        if (!visivel || gema.getAttribute("data-humor") === "pensando") return;
-        var r = gema.getBoundingClientRect();
-        var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        var d = Math.max(1, Math.hypot(dx, dy)), k = Math.min(1, d / 320);
-        olhar((dx / d) * 7 * k, (dy / d) * 4 * k);
-      }, { passive: true });
-    } else {
-      setInterval(function () {
-        if (!visivel || gema.getAttribute("data-humor")) return;
-        var a = Math.random();
-        if (a < 0.35) olhar(0, 0); else olhar((Math.random() * 2 - 1) * 6, (Math.random() * 2 - 1) * 3);
-      }, 2400);
-    }
-
-    // Demonstração: a Ruby pensa enquanto a nota sobe, resolve um item e comemora.
+    // Demonstração: a Ruby pensa enquanto a nota sobe.
     var alvo = anel ? Number(anel.getAttribute("data-score")) || 76 : 76;
     var numero = anel && anel.querySelector("b");
     function contar(de, ate, ms, fim) {
@@ -668,21 +640,13 @@
     var tocou = false;
     function encenar() {
       if (tocou) return; tocou = true;
-      olhar(0, 0);
-      humor("pensando");
-      contar(0, alvo, 1700, function () {
-        humor("feliz", 2600);
-      });
+      marca.classList.add("pensando");
+      contar(0, alvo, 1700, function () { marca.classList.remove("pensando"); });
     }
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (es) {
-        visivel = es[0].isIntersecting;
-        if (visivel && es[0].intersectionRatio > 0.35) encenar();
-        if (!visivel) olhar(0, 0);
-      }, { threshold: [0, 0.35] }).observe(demo);
+      new IntersectionObserver(function (es, obs) {
+        if (es[0].isIntersecting) { obs.disconnect(); encenar(); }
+      }, { threshold: 0.35 }).observe(demo);
     }
-    // Tocar na Ruby faz ela comemorar de novo.
-    gema.style.cursor = "pointer";
-    gema.addEventListener("click", function () { if (gema.getAttribute("data-humor") !== "pensando") humor("feliz", 2200); });
   })();
 })();
