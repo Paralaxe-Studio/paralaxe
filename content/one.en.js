@@ -115,7 +115,7 @@ module.exports = {
   ruby: {
     kicker: "Ruby AI",
     title: "Ruby looks after your business for you.",
-    sub: "An agent inside the app that checks your account every month, shows what to fix first and celebrates with you when your score goes up.",
+    sub: "An agent inside the app that checks your account every month, shows what to fix first and how much your score goes up when you do.",
     items: [
       ["Monthly score:", "unclosed appointments, overdue bills, products without cost or with low margin, Pix and card machine."],
       ["Fix in one tap:", "each item takes you to the right screen, and the score goes up right away."],
